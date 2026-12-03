@@ -1,0 +1,3066 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>分數、小數、百分數 - 香港小學數學</title>
+  <!-- 引入 html2canvas 程式庫以支援報告圖片下載 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    /* 全局樣式與 iPad 觸控優化 */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #f0f4f8;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      touch-action: manipulation;
+    }
+
+    header {
+      background-color: #2b5278;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .lang-btn {
+      background-color: transparent;
+      border: 1px solid white;
+      color: white;
+      padding: 8px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s;
+      min-height: 44px;
+    }
+
+    .lang-btn:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .page-title {
+      text-align: center;
+      font-size: 1.8rem;
+      color: #2b5278;
+      margin-bottom: 30px;
+      font-weight: bold;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 2px solid transparent;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .card:hover, .card:active {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      border-color: #4a90e2;
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      color: #1a365d;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #666;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .quiz-wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .back-nav-btn {
+      background: white;
+      border: 1px solid #cbd5e0;
+      color: #4a5568;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+      transition: all 0.2s;
+      min-height: 44px;
+    }
+
+    .back-nav-btn:hover {
+      background-color: #edf2f7;
+      color: #2b6cb0;
+    }
+
+    .quiz-card {
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      width: 100%;
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #edf2f7;
+      padding-bottom: 12px;
+    }
+
+    .quiz-progress {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #3182ce;
+    }
+
+    .unit-tag {
+      background-color: #ebf8ff;
+      color: #2b6cb0;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      font-weight: bold;
+    }
+
+    .difficulty-tag {
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      margin-left: 8px;
+    }
+    .diff-easy { background-color: #c6f6d5; color: #22543d; }
+    .diff-medium { background-color: #feebc8; color: #744210; }
+    .diff-hard { background-color: #fed7d7; color: #9b2c2c; }
+    .diff-star { background-color: #e9d8fd; color: #553c9a; }
+
+    .q-prompt {
+      text-align: center;
+      font-size: 1.2rem;
+      color: #2d3748;
+      margin-bottom: 20px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .interaction-area {
+      background: #f8fafc;
+      border: 2px dashed #cbd5e0;
+      border-radius: 12px;
+      padding: 25px 15px;
+      margin-bottom: 25px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      min-height: 150px;
+      justify-content: center;
+    }
+
+    /* 單元一：圖像化練習 SVG 與作答區塊 */
+    .visual-svg-wrapper {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .visual-svg-wrapper svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      display: block;
+    }
+
+    .triple-input-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .input-slot-card {
+      background: white;
+      border: 2px solid #cbd5e0;
+      border-radius: 14px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      min-height: 132px;
+    }
+
+    .input-slot-card.active-slot {
+      border-color: #3182ce;
+      background-color: #ebf8ff;
+      box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.2);
+    }
+
+    .input-slot-card.wrong-slot {
+      border-color: #e53e3e !important;
+      background-color: #fff5f5 !important;
+    }
+
+    .input-slot-card.correct-slot {
+      border-color: #38a169 !important;
+      background-color: #f0fff4 !important;
+    }
+
+    .slot-label {
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: #4a5568;
+    }
+
+    .slot-display {
+      flex: 1;
+      min-height: 78px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      font-weight: bold;
+      color: #1a365d;
+    }
+
+    .slot-placeholder {
+      color: #a0aec0;
+      font-size: 1.55rem;
+      font-weight: bold;
+    }
+
+    /* 直式分數輸入框樣式 */
+    .vfrac-input-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .vfrac-box {
+      min-width: 68px;
+      height: 36px;
+      padding: 0 10px;
+      border: 2px solid #cbd5e0;
+      border-radius: 8px;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      font-weight: bold;
+      color: #1a365d;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .vfrac-box.active-sub {
+      border-color: #2b6cb0;
+      background: #dbeafe;
+      box-shadow: 0 0 0 2px rgba(49, 130, 206, 0.25);
+    }
+
+    .vfrac-box.placeholder {
+      color: #a0aec0;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .vfrac-line {
+      width: 76px;
+      height: 3px;
+      background-color: #1a365d;
+      border-radius: 2px;
+    }
+
+    /* 虛擬數字鍵盤（支援 iPad 觸控） */
+    .keypad-container {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      width: 100%;
+      max-width: 440px;
+      background: #edf2f7;
+      padding: 12px;
+      border-radius: 12px;
+    }
+
+    .key-btn {
+      background: white;
+      border: 1px solid #cbd5e0;
+      border-radius: 8px;
+      padding: 10px 4px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #2d3748;
+      cursor: pointer;
+      min-height: 46px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+      transition: background 0.12s, transform 0.08s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .key-btn:active:not(:disabled) {
+      transform: scale(0.95);
+      background: #bee3f8;
+    }
+
+    .key-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .key-btn.key-op {
+      background: #ebf8ff;
+      color: #2b6cb0;
+      border-color: #90cdf4;
+      font-size: 1.05rem;
+    }
+
+    .key-btn.key-del {
+      background: #fff5f5;
+      color: #c53030;
+      border-color: #feb2b2;
+      font-size: 1rem;
+    }
+
+    /* 分數顯示樣式 */
+    .fraction {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      padding: 0 4px;
+      font-size: 0.85em;
+      font-weight: bold;
+      line-height: 1.1;
+    }
+    .fraction .numerator {
+      border-bottom: 2px solid currentColor;
+      padding-bottom: 2px;
+    }
+    .fraction .denominator {
+      padding-top: 2px;
+    }
+    .mixed-fraction {
+      display: inline-flex;
+      align-items: center;
+      font-weight: bold;
+      font-size: 1em;
+    }
+    .mixed-whole {
+      margin-right: 4px;
+      font-size: 1em;
+    }
+    .dec-val {
+      font-weight: bold;
+      font-size: 1em;
+    }
+
+    /* 比較大小（保留樣式以備相容） */
+    .compare-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      font-size: 1.6rem;
+    }
+    .compare-val {
+      background: white;
+      padding: 15px 25px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      min-width: 100px;
+      text-align: center;
+    }
+    .compare-circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 3px solid #cbd5e0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #3182ce;
+      background: white;
+    }
+    .mc-row-symbols {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 15px;
+    }
+    .symbol-btn {
+      width: 60px;
+      height: 60px;
+      font-size: 1.8rem;
+      font-weight: bold;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      background: white;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .symbol-btn:hover { border-color: #3182ce; background: #ebf8ff; color: #2b6cb0; }
+    .symbol-btn.selected { border-color: #3182ce; background: #3182ce; color: white; }
+
+    /* 單元二初階：排序 */
+    .sort-area { width: 100%; display: flex; flex-direction: column; gap: 20px; align-items: center; }
+    .sort-slots { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; justify-content: center; }
+    .sort-slot {
+      width: 96px;
+      height: 74px;
+      border: 2px dashed #a0aec0;
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #edf2f7;
+      font-size: 1.25rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .sort-slot.filled {
+      border: 2px solid #4a5568;
+      background: white;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .sort-symbol { font-size: 1.5rem; font-weight: bold; color: #718096; }
+    
+    .sort-sources { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+    .sort-source-btn {
+      padding: 12px 22px;
+      min-width: 88px;
+      font-size: 1.25rem;
+      background: white;
+      border: 2px solid #cbd5e0;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      transition: transform 0.1s, border-color 0.2s;
+    }
+    .sort-source-btn:active { transform: scale(0.95); }
+    .sort-source-btn.used {
+      opacity: 0.35;
+      cursor: pointer;
+    }
+    .reset-sort-btn {
+      background: transparent;
+      color: #e53e3e;
+      border: none;
+      font-size: 0.95rem;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    /* 單元二中階/高階：4選1多選 */
+    .mc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      width: 100%;
+      max-width: 500px;
+    }
+    .mc-btn {
+      background: white;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 15px 10px;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 70px;
+    }
+    .mc-btn:hover { border-color: #3182ce; background: #ebf8ff; }
+    .mc-btn.selected { border-color: #3182ce; background: #3182ce; color: white; }
+
+    /* 通用按鈕 */
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 14px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      text-align: center;
+      min-height: 48px;
+    }
+    .btn:active { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background-color: #3182ce; color: white; }
+    .btn-primary:hover:not(:disabled) { background-color: #2b6cb0; }
+    .btn-success { background-color: #38a169; color: white; }
+    .btn-success:hover { background-color: #2f855a; }
+    .btn-purple { background-color: #8e44ad; color: white; margin-bottom: 10px; }
+    .btn-sky { background-color: #38bdf8; color: white; margin-bottom: 10px; }
+    .btn-gray { background-color: #7f8c8d; color: white; }
+
+    /* 反饋與提示訊息 */
+    .feedback-box {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 10px;
+      text-align: left;
+      font-size: 1rem;
+    }
+    .feedback-success { background-color: #c6f6d5; color: #22543d; border: 1px solid #9ae6b4; text-align: center; }
+    .feedback-warning { background-color: #fffdf0; color: #744210; border: 1.5px solid #fef08a; box-shadow: 0 2px 8px rgba(234, 179, 8, 0.1); }
+    .feedback-danger { background-color: #fff5f5; color: #9b2c2c; border: 1.5px solid #feb2b2; }
+
+    .notebook-card {
+      background-color: #ffffff;
+      border: 2px dashed #4a90e2;
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .notebook-title {
+      font-size: 1rem;
+      font-weight: bold;
+      color: #2b6cb0;
+      margin-bottom: 10px;
+      width: 100%;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 6px;
+    }
+    .solution-steps { font-size: 0.95rem; line-height: 1.8; width: 100%; }
+
+    /* 報告區塊 */
+    .report-card {
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      max-width: 650px;
+      margin: 0 auto;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+    .report-title { text-align: center; color: #3182ce; font-size: 1.5rem; margin-bottom: 20px; font-weight: bold; }
+    .report-section { background-color: #f8fafc; border-radius: 8px; padding: 12px 20px; margin-bottom: 15px; }
+    .report-row { display: flex; justify-content: space-between; padding: 6px 0; color: #4a5568; font-size: 0.95rem; }
+    .report-row.dashed { border-bottom: 1px dashed #cbd5e0; }
+    .report-val { font-weight: bold; }
+    .val-green { color: #276749; }
+    .val-red { color: #9b2c2c; }
+    .val-blue { color: #0284c7; }
+    .section-label { font-weight: bold; color: #2d3748; margin: 15px 0 10px 0; font-size: 1rem; }
+    .list-box { border-radius: 8px; padding: 15px; margin-bottom: 15px; background-color: #f7fafc; }
+    .list-title { font-weight: bold; font-size: 1.05rem; display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
+    .item-card {
+      border-radius: 8px; padding: 10px 16px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem; font-weight: 500;
+    }
+    .item-card-correct { background: #f0fff4; border: 1px solid #c6f6d5; color: #22543d; }
+    .item-card-wrong { background: #fff5f5; border: 1px solid #fed7d7; color: #9b2c2c; flex-direction: column; align-items: flex-start; gap: 5px; }
+    .item-card:last-child { margin-bottom: 0; }
+    .item-q-title { font-weight: bold; }
+
+    /* 答錯搖一搖動畫與紅色標示 */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    .wrong-selected {
+      border-color: #e53e3e !important;
+      background-color: #fff5f5 !important;
+      color: #c53030 !important;
+      opacity: 0.6 !important;
+      cursor: not-allowed !important;
+      pointer-events: none !important;
+    }
+    .compare-circle.wrong-selected {
+      border-color: #e53e3e !important;
+      color: #c53030 !important;
+      background-color: #fff5f5 !important;
+      opacity: 1 !important;
+    }
+
+    .correct-selected {
+      border-color: #38a169 !important;
+      background-color: #f0fff4 !important;
+      color: #276749 !important;
+      font-weight: bold !important;
+    }
+    .compare-circle.correct-selected {
+      border-color: #38a169 !important;
+      background-color: #f0fff4 !important;
+      color: #276749 !important;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 768px) {
+      .quiz-card { padding: 20px 15px; }
+      .compare-val { font-size: 1.3rem; padding: 12px; min-width: 80px; }
+      .sort-slot { width: 80px; height: 64px; font-size: 1.05rem; }
+      .mc-grid { grid-template-columns: 1fr; }
+      .mc-btn { min-height: 54px; }
+      .triple-input-row { gap: 8px; }
+      .input-slot-card { padding: 10px 6px; min-height: 118px; }
+      .slot-label { font-size: 0.92rem; }
+      .slot-display { font-size: 1.45rem; min-height: 68px; }
+      .vfrac-box { min-width: 56px; height: 32px; font-size: 1.25rem; }
+      .vfrac-line { width: 64px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 id="header-title">分數、小數、百分數</h1>
+    <button id="lang-toggle-btn" class="lang-btn" onclick="toggleLanguage()">English</button>
+  </header>
+
+  <main>
+    <div class="container">
+      
+      <!-- 首頁 -->
+      <div id="page-home">
+        <h2 id="home-subtitle" class="page-title">請選擇學習單元</h2>
+        <div class="menu-grid">
+          <div class="card" onclick="startQuiz('visual')">
+            <h3 id="unit1-card-title">單元一：圖像化練習</h3>
+            <p id="desc-opt1">觀察百格、十條及均分圖形的著色部分，寫出對應的最簡分數、小數與百分數。</p>
+          </div>
+          <div class="card" onclick="startQuiz('compare')">
+            <h3 id="unit2-card-title">單元二：比較數值</h3>
+            <p id="desc-opt2">透過不同難度的題型，學習如何轉換並比較分數、小數與百分數的大小。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 測驗頁面 -->
+      <div id="page-quiz" class="hidden">
+        <div class="quiz-wrapper">
+          <button class="back-nav-btn" onclick="goHome()">
+            <span id="lbl-back-btn">← 返回單元選擇</span>
+          </button>
+
+          <div class="quiz-card">
+            <div class="quiz-header">
+              <div>
+                <span id="quiz-mode-name" class="unit-tag">圖像化練習</span>
+                <span id="quiz-diff-tag" class="difficulty-tag diff-easy">初階</span>
+              </div>
+              <span id="quiz-progress-text" class="quiz-progress">題目 1 / 10</span>
+            </div>
+
+            <div id="q-prompt" class="q-prompt">觀察著色部分，依序填寫：分數（最簡分數）、小數、百分數</div>
+
+            <div id="interaction-area" class="interaction-area">
+              <!-- 動態內容將插入此處 -->
+            </div>
+
+            <div id="action-area" style="margin-top: 25px;">
+              <button id="btn-submit" class="btn btn-primary" onclick="checkAnswer()" disabled>提交答案</button>
+              <button id="btn-next" class="btn btn-success hidden" onclick="nextQuestion()">再答一題 ➔</button>
+            </div>
+
+            <div id="feedback-area" class="feedback-box hidden"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 報告頁面 -->
+      <div id="page-report" class="hidden">
+        <div id="report-card-to-capture" class="report-card">
+          <h2 id="report-main-title" class="report-title">練習完成！表現分析報告</h2>
+
+          <div class="report-section">
+            <div class="report-row dashed">
+              <span id="lbl-unit-name-rep">練習單元：</span><span id="val-unit-name-rep" class="report-val">--</span>
+            </div>
+            <div class="report-row dashed">
+              <span id="lbl-start-time">開始時間：</span><span id="val-start-time" class="report-val">--</span>
+            </div>
+            <div class="report-row dashed">
+              <span id="lbl-end-time">完成時間：</span><span id="val-end-time" class="report-val">--</span>
+            </div>
+            <div class="report-row">
+              <span id="lbl-duration">總用時：</span><span id="val-duration" class="report-val val-blue">--</span>
+            </div>
+          </div>
+
+          <div class="report-section">
+            <div class="report-row dashed">
+              <span id="lbl-total-correct">總答對題數：</span><span id="val-correct-count" class="report-val val-green">0 / 10</span>
+            </div>
+            <div class="report-row">
+              <span id="lbl-accuracy">整體正確率：</span><span id="val-accuracy" class="report-val">0%</span>
+            </div>
+          </div>
+
+          <div class="list-box">
+            <div class="list-title val-green"><span>☑</span> <span id="lbl-correct-title">答對的題目</span></div>
+            <div id="correct-list-container"></div>
+          </div>
+
+          <div class="list-box">
+            <div class="list-title val-red"><span>✕</span> <span id="lbl-wrong-title">答錯 / 需要協助的題目</span></div>
+            <div id="wrong-list-container"></div>
+          </div>
+
+          <div data-html2canvas-ignore="true" style="margin-top: 20px;">
+            <button class="btn btn-purple" onclick="downloadReportImage()"><span id="lbl-btn-download">💾 下載報告圖片</span></button>
+            <button class="btn btn-sky" onclick="startQuiz(currentUnit)"><span id="lbl-btn-retry">🔄 我想再試</span></button>
+            <button class="btn btn-gray" onclick="goHome()"><span id="lbl-btn-home">回到主頁重新選擇</span></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    // 多語言設定
+    const i18n = {
+      zh: {
+        title: "分數、小數、百分數",
+        langBtn: "English",
+        homeSub: "請選擇學習單元",
+        unit1Title: "單元一：圖像化練習",
+        unit1Desc: "觀察百格、十條及均分圖形的著色部分，寫出對應的最簡分數、小數與百分數。",
+        unit2Title: "單元二：比較數值",
+        unit2Desc: "透過不同難度的題型，學習如何轉換並比較分數、小數與百分數的大小。",
+        unit1Tag: "圖像化練習",
+        unit2Tag: "比較數值",
+        back: "← 返回單元選擇",
+        qProg: "題目 {n} / 10",
+        submit: "提交答案",
+        next: "再答一題 ➔",
+        diff: { easy: "初階", medium: "中階", hard: "高階", star: "星級" },
+        prompts: {
+          visual: "觀察著色部分，依序填寫：分數（最簡分數）、小數、百分數：",
+          easy: "在圓圈內填上 >、< 或 =",
+          mediumAsc: "將以下數值由 最小 至 最大 排列：",
+          mediumDesc: "將以下數值由 最大 至 最小 排列：",
+          hardMin: "選出數值 最小 的選項：",
+          hardMax: "選出數值 最大 的選項：",
+          hardSame: "選出與以下數值 相同 的選項：",
+          hardDiff: "選出數值與其他三個 不同 的選項："
+        },
+        slotLabels: {
+          frac: "1. 分數（最簡）",
+          dec: "2. 小數",
+          pct: "3. 百分數"
+        },
+        numWord: "分子",
+        denWord: "分母",
+        clearKey: "清除",
+        praise: ["太棒了！答對了！🌟", "分析得非常出色！👏", "答對了！邏輯清晰！🎉", "真聰明！💪"],
+        encourage: ["再試一次！仔細檢查數值或是否已化為最簡分數。", "沒關係，再算算看，你可以的！", "加油！先算出著色部分佔整體的幾分之幾。"],
+        stepTitle: "解題思路：",
+        resetOrder: "↺ 重新排序",
+        reportTitle: "練習完成！表現分析報告",
+        unitRepLabel: "練習單元：",
+        startTime: "開始時間：", endTime: "完成時間：", duration: "總用時：",
+        totCorrect: "總答對題數：", accuracy: "整體正確率：",
+        correctTitle: "答對的題目", wrongTitle: "答錯 / 需要協助的題目",
+        yourAns: "你的回答：", correctAns: "正確答案：",
+        btnDL: "💾 下載報告圖片", btnRetry: "🔄 我想再試", btnHome: "回到主頁重新選擇",
+        prevAnswerWrong: "上次回答 (不正確)：",
+        attempt: "嘗試",
+        maxAttemptsMsg: "已嘗試 2 次，請參考詳解："
+      },
+      en: {
+        title: "Fractions, Decimals & Percentages",
+        langBtn: "繁體中文",
+        homeSub: "Select a Unit",
+        unit1Title: "Unit 1: Visual Practice",
+        unit1Desc: "Observe shaded 100-grids, 10-bars, and equal-part shapes to write the simplest fraction, decimal, and percentage.",
+        unit2Title: "Unit 2: Comparing Values",
+        unit2Desc: "Learn to convert and compare fractions, decimals, and percentages across different difficulty levels.",
+        unit1Tag: "Visual Practice",
+        unit2Tag: "Comparing Values",
+        back: "← Back to Unit Selection",
+        qProg: "Question {n} / 10",
+        submit: "Submit Answer",
+        next: "Next Question ➔",
+        diff: { easy: "Basic", medium: "Intermediate", hard: "Advanced", star: "Challenge" },
+        prompts: {
+          visual: "Look at the shaded area and enter in order: Fraction (simplest), Decimal, Percentage:",
+          easy: "Select >, < or = for the circle:",
+          mediumAsc: "Arrange the numbers from Smallest to Greatest:",
+          mediumDesc: "Arrange the numbers from Greatest to Smallest:",
+          hardMin: "Which of the following has the smallest value?",
+          hardMax: "Which of the following has the greatest value?",
+          hardSame: "Which of the following has the same value as:",
+          hardDiff: "Which of the following numbers has a different value from the other three?"
+        },
+        slotLabels: {
+          frac: "1. Fraction (Simplest)",
+          dec: "2. Decimal",
+          pct: "3. Percentage"
+        },
+        numWord: "Num",
+        denWord: "Den",
+        clearKey: "Clear",
+        praise: ["Great job! Correct! 🌟", "Awesome analysis! 👏", "Correct! Clear logic! 🎉", "Smart! 💪"],
+        encourage: ["Try again! Check your values and ensure the fraction is in simplest form.", "It's okay, observe the parts carefully!", "Keep going! Count the shaded parts out of the equal whole."],
+        stepTitle: "Solution Logic:",
+        resetOrder: "↺ Reset Order",
+        reportTitle: "Practice Complete! Report",
+        unitRepLabel: "Practice Unit:",
+        startTime: "Start Time:", endTime: "End Time:", duration: "Duration:",
+        totCorrect: "Total Correct:", accuracy: "Overall Accuracy:",
+        correctTitle: "Correct Questions", wrongTitle: "Incorrect / Needs Review",
+        yourAns: "Your Ans: ", correctAns: "Correct Ans: ",
+        btnDL: "💾 Download Image", btnRetry: "🔄 Try Again", btnHome: "Back to Home",
+        prevAnswerWrong: "Previous answer (Incorrect): ",
+        attempt: "Attempt",
+        maxAttemptsMsg: "Attempted 2 times. Here is the solution:"
+      }
+    };
+
+    let currentLang = 'zh';
+    let currentUnit = 'visual';
+    let questions = [];
+    let currentQIndex = 0;
+    let records = [];
+    let wrongAttempts = 0;
+    let startTimeObj = null;
+    let userSelection = null;
+
+    // 記錄最近出過的題目，避免連續練習時不斷重複
+    let recentVisualIds = new Set();
+    let recentCompareSigs = new Set();
+
+    // 單元二允許的分母：個位數（2~9）或 100 的因數（2, 4, 5, 10, 20, 25, 50, 100）
+    const ALLOWED_UNIT2_DENOMS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 25, 50, 100];
+    const TERMINATING_UNIT2_DENOMS = [2, 4, 5, 8, 10, 20, 25, 50, 100];
+
+    function gcd(a, b) {
+      a = Math.abs(Math.round(a));
+      b = Math.abs(Math.round(b));
+      return b === 0 ? a : gcd(b, a % b);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function toFixed2(val) {
+      return Math.round(val * 10000) / 10000;
+    }
+
+    // ==================== 單元二：比較數值工具與出題 ====================
+    function createFraction(whole, num, den) {
+      if (num === 0) return { type: 'int', val: whole, str: whole.toString() };
+      const g = gcd(num, den);
+      const n = num / g, d = den / g;
+      const val = whole + (n / d);
+      return { type: 'frac', whole, n, d, val };
+    }
+
+    function createPercent(pctVal) {
+      const cleanPct = Math.round(pctVal * 100) / 100;
+      const val = Math.round(cleanPct * 10000) / 1000000;
+      return { type: 'pct', pctVal: cleanPct, val, str: `${cleanPct}%` };
+    }
+
+    function createDecimalObj(decVal) {
+      const cleanDec = Math.round(decVal * 10000) / 10000;
+      return { type: 'dec', val: cleanDec, str: cleanDec.toString() };
+    }
+
+    function generateRandomFraction(minVal, maxVal, specificDenoms = null) {
+      const denoms = specificDenoms || ALLOWED_UNIT2_DENOMS;
+      let frac = null;
+      let attempts = 0;
+      while (!frac && attempts < 120) {
+        attempts++;
+        const d = denoms[Math.floor(Math.random() * denoms.length)];
+        const minW = Math.floor(minVal);
+        const maxW = Math.floor(maxVal);
+        const w = minW + Math.floor(Math.random() * (maxW - minW + 1));
+        const n = Math.floor(Math.random() * (d - 1)) + 1;
+        if (gcd(n, d) !== 1 && d !== 100) continue;
+        const val = w + (n / d);
+        if (val >= minVal && val <= maxVal) {
+          frac = createFraction(w, n, d);
+        }
+      }
+      if (!frac) {
+        const w = Math.max(0, Math.floor(minVal));
+        frac = createFraction(w, 1, 4);
+      }
+      return frac;
+    }
+
+    function formatNumberObj(obj) {
+      if (obj.type === 'dec' || obj.type === 'int' || obj.type === 'pct') {
+        return `<span class="dec-val">${obj.str}</span>`;
+      }
+      let html = '';
+      if (obj.whole > 0) html += `<span class="mixed-whole">${obj.whole}</span>`;
+      html += `<span class="fraction"><span class="numerator">${obj.n}</span><span class="denominator">${obj.d}</span></span>`;
+      if (obj.whole > 0) return `<span class="mixed-fraction">${html}</span>`;
+      return html;
+    }
+
+    function numObjToStr(obj) {
+      if (obj.type === 'dec' || obj.type === 'int' || obj.type === 'pct') return obj.str;
+      return obj.whole > 0 ? `${obj.whole} ${obj.n}/${obj.d}` : `${obj.n}/${obj.d}`;
+    }
+
+    function valKey(val) {
+      return Math.round(val * 1000000);
+    }
+
+    function generateCompareQuestions() {
+      questions = [];
+      const usedSigs = new Set();
+
+      const canAddQuestion = (sig, allowRecent = false) => {
+        if (usedSigs.has(sig)) return false;
+        if (!allowRecent && recentCompareSigs.has(sig)) return false;
+        usedSigs.add(sig);
+        return true;
+      };
+
+      // ==================== 1. 初階 (4題)：三個數（分數、小數、百分數各一，數值相近），由細至大 / 由大至小排列 ====================
+      const easySeeds = [
+        { items: [createDecimalObj(0.1), createPercent(1.1), createFraction(0, 11, 100)] },
+        { items: [createPercent(75), createDecimalObj(0.71), createFraction(0, 5, 7)] },
+        { items: [createFraction(0, 3, 8), createDecimalObj(0.35), createPercent(38)] },
+        { items: [createFraction(0, 2, 3), createDecimalObj(0.65), createPercent(68)] },
+        { items: [createFraction(0, 5, 8), createDecimalObj(0.62), createPercent(65)] },
+        { items: [createFraction(0, 4, 9), createDecimalObj(0.45), createPercent(42)] },
+        { items: [createFraction(0, 1, 6), createDecimalObj(0.16), createPercent(18)] },
+        { items: [createFraction(0, 7, 20), createDecimalObj(0.32), createPercent(36)] },
+        { items: [createFraction(1, 1, 4), createDecimalObj(1.2), createPercent(128)] },
+        { items: [createFraction(1, 3, 5), createDecimalObj(1.62), createPercent(158)] },
+        { items: [createFraction(0, 3, 25), createDecimalObj(0.15), createPercent(11.5)] },
+        { items: [createFraction(0, 9, 50), createDecimalObj(0.2), createPercent(17.5)] },
+        { items: [createFraction(0, 1, 8), createDecimalObj(0.12), createPercent(14)] },
+        { items: [createFraction(0, 7, 8), createDecimalObj(0.85), createPercent(89)] },
+        { items: [createFraction(0, 5, 6), createDecimalObj(0.82), createPercent(85)] },
+        { items: [createFraction(0, 2, 7), createDecimalObj(0.3), createPercent(27)] },
+        { items: [createFraction(0, 3, 7), createDecimalObj(0.4), createPercent(44)] },
+        { items: [createFraction(0, 4, 5), createDecimalObj(0.78), createPercent(82)] },
+        { items: [createFraction(0, 1, 3), createDecimalObj(0.35), createPercent(31)] },
+        { items: [createFraction(0, 5, 9), createDecimalObj(0.54), createPercent(57)] },
+        { items: [createFraction(0, 7, 9), createDecimalObj(0.76), createPercent(80)] },
+        { items: [createFraction(0, 13, 20), createDecimalObj(0.68), createPercent(62)] },
+        { items: [createFraction(0, 17, 20), createDecimalObj(0.82), createPercent(87)] },
+        { items: [createFraction(0, 11, 25), createDecimalObj(0.42), createPercent(46)] },
+        { items: [createFraction(0, 19, 25), createDecimalObj(0.74), createPercent(78)] },
+        { items: [createFraction(0, 13, 50), createDecimalObj(0.28), createPercent(24)] },
+        { items: [createFraction(0, 21, 50), createDecimalObj(0.4), createPercent(44)] },
+        { items: [createFraction(1, 1, 2), createDecimalObj(1.45), createPercent(154)] },
+        { items: [createFraction(1, 1, 8), createDecimalObj(1.15), createPercent(110)] },
+        { items: [createFraction(1, 3, 8), createDecimalObj(1.35), createPercent(140)] },
+        { items: [createFraction(1, 5, 8), createDecimalObj(1.6), createPercent(165)] },
+        { items: [createFraction(1, 7, 8), createDecimalObj(1.85), createPercent(190)] },
+        { items: [createFraction(2, 1, 4), createDecimalObj(2.2), createPercent(228)] },
+        { items: [createFraction(2, 3, 4), createDecimalObj(2.72), createPercent(278)] },
+        { items: [createFraction(2, 1, 5), createDecimalObj(2.24), createPercent(218)] },
+        { items: [createFraction(2, 4, 5), createDecimalObj(2.76), createPercent(284)] }
+      ];
+
+      const easyOrderDirs = shuffleArray([true, true, false, false]);
+      const shuffledEasySeeds = shuffleArray(easySeeds);
+      for (const seed of shuffledEasySeeds) {
+        if (questions.length >= 4) break;
+        const isAsc = easyOrderDirs[questions.length];
+        const items = shuffleArray(seed.items);
+        const sortedItems = [...items].sort((a, b) => isAsc ? a.val - b.val : b.val - a.val);
+        const sig = `easy|${isAsc ? 'asc' : 'desc'}|${sortedItems.map(i => numObjToStr(i)).join(',')}`;
+        if (canAddQuestion(sig, false)) {
+          questions.push({
+            level: 'easy',
+            type: 'order3',
+            isAsc,
+            items,
+            sortedItems,
+            ans: sortedItems.map(i => numObjToStr(i)).join(',')
+          });
+        }
+      }
+
+      let guard = 0;
+      while (questions.length < 4 && guard < 500) {
+        guard++;
+        const whole = Math.floor(Math.random() * 3);
+        const frac = generateRandomFraction(whole + 0.06, whole + 0.94, ALLOWED_UNIT2_DENOMS);
+        const offset1 = (Math.floor(Math.random() * 7) + 1) * 0.01 * (Math.random() > 0.5 ? 1 : -1);
+        const offset2 = (Math.floor(Math.random() * 8) + 2) * 0.01 * (Math.random() > 0.5 ? 1 : -1);
+        const decVal = Math.round((frac.val + offset1) * 100) / 100;
+        const pctRaw = Math.round((frac.val + offset2) * 1000) / 10;
+        if (decVal <= 0 || pctRaw <= 0) continue;
+        const dec = createDecimalObj(decVal);
+        const pct = createPercent(pctRaw);
+
+        const keys = new Set([valKey(frac.val), valKey(dec.val), valKey(pct.val)]);
+        if (keys.size < 3) continue;
+        const vals = [frac.val, dec.val, pct.val];
+        if (Math.max(...vals) - Math.min(...vals) > 0.22) continue;
+
+        const isAsc = easyOrderDirs[questions.length];
+        const items = shuffleArray([frac, dec, pct]);
+        const sortedItems = [...items].sort((a, b) => isAsc ? a.val - b.val : b.val - a.val);
+        const sig = `easy|${isAsc ? 'asc' : 'desc'}|${sortedItems.map(i => numObjToStr(i)).join(',')}`;
+        if (canAddQuestion(sig, guard > 320)) {
+          questions.push({
+            level: 'easy',
+            type: 'order3',
+            isAsc,
+            items,
+            sortedItems,
+            ans: sortedItems.map(i => numObjToStr(i)).join(',')
+          });
+        }
+      }
+
+      // ==================== 2. 中階 (3題)：4個數（分數、小數、百分數至少各一，數值相近），找出最大或最小 ====================
+      const mediumSeeds = [
+        { items: [createDecimalObj(2.16), createPercent(261), createFraction(2, 1, 6), createFraction(2, 1, 100)], isMin: false },
+        { items: [createDecimalObj(2.16), createPercent(261), createFraction(2, 1, 6), createFraction(2, 1, 100)], isMin: true },
+        { items: [createFraction(0, 5, 8), createDecimalObj(0.62), createPercent(60.5), createFraction(0, 3, 5)], isMin: false },
+        { items: [createFraction(0, 7, 8), createDecimalObj(0.85), createPercent(88), createFraction(0, 22, 25)], isMin: true },
+        { items: [createFraction(1, 3, 4), createDecimalObj(1.72), createPercent(178), createFraction(1, 7, 10)], isMin: false },
+        { items: [createFraction(1, 2, 5), createDecimalObj(1.42), createPercent(138), createFraction(1, 9, 20)], isMin: true },
+        { items: [createFraction(0, 4, 7), createDecimalObj(0.58), createPercent(55), createFraction(0, 11, 20)], isMin: false },
+        { items: [createFraction(3, 1, 8), createDecimalObj(3.15), createPercent(311), createFraction(3, 3, 25)], isMin: true },
+        { items: [createFraction(0, 5, 6), createDecimalObj(0.84), createPercent(82.5), createFraction(0, 4, 5)], isMin: false },
+        { items: [createFraction(0, 3, 8), createDecimalObj(0.36), createPercent(39), createFraction(0, 2, 5)], isMin: false },
+        { items: [createFraction(0, 3, 8), createDecimalObj(0.36), createPercent(39), createFraction(0, 2, 5)], isMin: true },
+        { items: [createFraction(0, 1, 4), createDecimalObj(0.24), createPercent(26.5), createFraction(0, 3, 10)], isMin: false },
+        { items: [createFraction(0, 1, 4), createDecimalObj(0.24), createPercent(26.5), createFraction(0, 3, 10)], isMin: true },
+        { items: [createFraction(0, 3, 4), createDecimalObj(0.74), createPercent(76.5), createFraction(0, 7, 10)], isMin: true },
+        { items: [createFraction(0, 1, 6), createDecimalObj(0.18), createPercent(15.5), createFraction(0, 1, 5)], isMin: false },
+        { items: [createFraction(0, 1, 6), createDecimalObj(0.18), createPercent(15.5), createFraction(0, 1, 5)], isMin: true },
+        { items: [createFraction(0, 2, 3), createDecimalObj(0.68), createPercent(65), createFraction(0, 13, 20)], isMin: false },
+        { items: [createFraction(0, 2, 3), createDecimalObj(0.68), createPercent(65), createFraction(0, 13, 20)], isMin: true },
+        { items: [createFraction(0, 4, 9), createDecimalObj(0.45), createPercent(43), createFraction(0, 9, 20)], isMin: false },
+        { items: [createFraction(0, 4, 9), createDecimalObj(0.45), createPercent(43), createFraction(0, 9, 20)], isMin: true },
+        { items: [createFraction(1, 1, 8), createDecimalObj(1.14), createPercent(111), createFraction(1, 3, 25)], isMin: false },
+        { items: [createFraction(1, 1, 8), createDecimalObj(1.14), createPercent(111), createFraction(1, 3, 25)], isMin: true },
+        { items: [createFraction(1, 5, 8), createDecimalObj(1.61), createPercent(164), createFraction(1, 3, 5)], isMin: true },
+        { items: [createFraction(1, 7, 8), createDecimalObj(1.86), createPercent(189), createFraction(1, 17, 20)], isMin: false },
+        { items: [createFraction(2, 1, 4), createDecimalObj(2.22), createPercent(227), createFraction(2, 6, 25)], isMin: true },
+        { items: [createFraction(2, 3, 5), createDecimalObj(2.58), createPercent(262), createFraction(2, 5, 8)], isMin: false },
+        { items: [createFraction(0, 1, 8), createDecimalObj(0.13), createPercent(11.5), createFraction(0, 3, 25)], isMin: false },
+        { items: [createFraction(0, 9, 20), createDecimalObj(0.44), createPercent(46.5), createFraction(0, 4, 9)], isMin: true }
+      ];
+
+      const hasUniqueExtremum = (list, isMin) => {
+        if (new Set(list.map(i => valKey(i.val))).size < list.length) return false;
+        const targetKey = isMin
+          ? Math.min(...list.map(i => valKey(i.val)))
+          : Math.max(...list.map(i => valKey(i.val)));
+        return list.filter(i => valKey(i.val) === targetKey).length === 1;
+      };
+
+      const medDirs = shuffleArray([true, false, Math.random() > 0.5]);
+      const shuffledMedSeeds = shuffleArray(mediumSeeds);
+      for (const seed of shuffledMedSeeds) {
+        if (questions.length >= 7) break;
+        const desiredMin = questions.length - 4 < medDirs.length ? medDirs[questions.length - 4] : seed.isMin;
+        if (!hasUniqueExtremum(seed.items, desiredMin)) continue;
+        const items = shuffleArray(seed.items);
+        const sorted = [...items].sort((a, b) => a.val - b.val);
+        const ansObj = desiredMin ? sorted[0] : sorted[sorted.length - 1];
+        const sig = `med|${desiredMin ? 'min' : 'max'}|${sorted.map(i => numObjToStr(i)).join(',')}`;
+        if (canAddQuestion(sig, false)) {
+          questions.push({
+            level: 'medium',
+            type: 'pick1',
+            isMin: desiredMin,
+            items,
+            ans: numObjToStr(ansObj),
+            ansObj
+          });
+        }
+      }
+
+      guard = 0;
+      while (questions.length < 7 && guard < 500) {
+        guard++;
+        const base = Math.floor(Math.random() * 3);
+        const f1 = generateRandomFraction(base + 0.1, base + 0.85, ALLOWED_UNIT2_DENOMS);
+        const f2 = generateRandomFraction(Math.max(base + 0.02, f1.val - 0.15), Math.min(base + 0.98, f1.val + 0.15), ALLOWED_UNIT2_DENOMS);
+        const dec = createDecimalObj(Math.max(0.02, f1.val + (Math.floor(Math.random() * 9) - 4) * 0.02));
+        const pct = createPercent(Math.max(2, Math.round((f1.val + (Math.floor(Math.random() * 9) - 4) * 0.025) * 1000) / 10));
+
+        const items = shuffleArray([f1, f2, dec, pct]);
+        const isMin = questions.length % 2 === 1;
+        if (!hasUniqueExtremum(items, isMin)) continue;
+        const vals = items.map(i => i.val);
+        if (Math.max(...vals) - Math.min(...vals) > 0.35) continue;
+
+        const sorted = [...items].sort((a, b) => a.val - b.val);
+        const ansObj = isMin ? sorted[0] : sorted[sorted.length - 1];
+        const sig = `med|${isMin ? 'min' : 'max'}|${sorted.map(i => numObjToStr(i)).join(',')}`;
+        if (canAddQuestion(sig, guard > 320)) {
+          questions.push({
+            level: 'medium',
+            type: 'pick1',
+            isMin,
+            items,
+            ans: numObjToStr(ansObj),
+            ansObj
+          });
+        }
+      }
+
+      // ==================== 3. 高階 (3題)：4個數（分數、小數、百分數至少各一，數值相近），找出與題目相同/不同的數字 ====================
+      const hardSeeds = [
+        {
+          subtype: 'sameTarget',
+          targetObj: createFraction(1, 3, 20),
+          items: [createPercent(115), createDecimalObj(1.03), createFraction(1, 1, 5), createPercent(11.5)],
+          ansObj: createPercent(115)
+        },
+        {
+          subtype: 'sameTarget',
+          targetObj: createDecimalObj(0.625),
+          items: [createFraction(0, 5, 8), createPercent(6.25), createDecimalObj(0.65), createFraction(0, 3, 5)],
+          ansObj: createFraction(0, 5, 8)
+        },
+        {
+          subtype: 'sameTarget',
+          targetObj: createPercent(137.5),
+          items: [createFraction(1, 3, 8), createDecimalObj(1.35), createPercent(13.75), createFraction(1, 2, 5)],
+          ansObj: createFraction(1, 3, 8)
+        },
+        {
+          subtype: 'sameTarget',
+          targetObj: createFraction(0, 7, 20),
+          items: [createDecimalObj(0.35), createPercent(3.5), createFraction(0, 3, 8), createPercent(38)],
+          ansObj: createDecimalObj(0.35)
+        },
+        {
+          subtype: 'sameTarget',
+          targetObj: createDecimalObj(2.05),
+          items: [createFraction(2, 1, 20), createPercent(250), createDecimalObj(2.5), createPercent(20.5)],
+          ansObj: createFraction(2, 1, 20)
+        },
+        {
+          subtype: 'sameTarget',
+          targetObj: createPercent(87.5),
+          items: [createFraction(0, 7, 8), createDecimalObj(0.85), createPercent(8.75), createFraction(0, 4, 5)],
+          ansObj: createFraction(0, 7, 8)
+        },
+        {
+          subtype: 'sameTarget',
+          targetObj: createFraction(0, 9, 20),
+          items: [createPercent(45), createDecimalObj(0.09), createFraction(0, 2, 5), createPercent(4.5)],
+          ansObj: createPercent(45)
+        },
+        {
+          subtype: 'sameTarget',
+          targetObj: createDecimalObj(1.125),
+          items: [createFraction(1, 1, 8), createPercent(11.25), createDecimalObj(1.15), createFraction(1, 1, 10)],
+          ansObj: createFraction(1, 1, 8)
+        },
+        {
+          subtype: 'sameTarget',
+          targetObj: createPercent(42.5),
+          items: [createFraction(0, 17, 40) ? createFraction(0, 17, 20) : createFraction(0, 2, 5), createDecimalObj(0.45), createPercent(4.25), createFraction(0, 3, 8)],
+          ansObj: createFraction(0, 17, 20)
+        },
+        {
+          subtype: 'sameTarget',
+          targetObj: createFraction(1, 3, 4),
+          items: [createDecimalObj(1.75), createPercent(17.5), createFraction(1, 7, 10), createDecimalObj(1.57)],
+          ansObj: createDecimalObj(1.75)
+        },
+        {
+          subtype: 'sameTarget',
+          targetObj: createDecimalObj(0.28),
+          items: [createPercent(28), createFraction(0, 7, 20), createDecimalObj(0.028), createPercent(2.8)],
+          ansObj: createPercent(28)
+        },
+        {
+          subtype: 'sameTarget',
+          targetObj: createPercent(225),
+          items: [createFraction(2, 1, 4), createDecimalObj(2.05), createPercent(22.5), createFraction(2, 1, 5)],
+          ansObj: createFraction(2, 1, 4)
+        },
+        {
+          subtype: 'oddOneOut',
+          items: [createFraction(0, 3, 8), createDecimalObj(0.375), createPercent(37.5), createDecimalObj(0.38)],
+          ansObj: createDecimalObj(0.38)
+        },
+        {
+          subtype: 'oddOneOut',
+          items: [createFraction(1, 1, 4), createDecimalObj(1.25), createPercent(125), createFraction(1, 1, 5)],
+          ansObj: createFraction(1, 1, 5)
+        },
+        {
+          subtype: 'oddOneOut',
+          items: [createFraction(0, 3, 5), createDecimalObj(0.6), createPercent(60), createPercent(6)],
+          ansObj: createPercent(6)
+        },
+        {
+          subtype: 'oddOneOut',
+          items: [createFraction(0, 1, 20), createDecimalObj(0.05), createPercent(5), createDecimalObj(0.5)],
+          ansObj: createDecimalObj(0.5)
+        },
+        {
+          subtype: 'oddOneOut',
+          items: [createFraction(1, 3, 4), createDecimalObj(1.75), createPercent(175), createPercent(17.5)],
+          ansObj: createPercent(17.5)
+        },
+        {
+          subtype: 'oddOneOut',
+          items: [createFraction(0, 5, 8), createDecimalObj(0.625), createPercent(62.5), createFraction(0, 2, 3)],
+          ansObj: createFraction(0, 2, 3)
+        },
+        {
+          subtype: 'oddOneOut',
+          items: [createFraction(0, 7, 8), createDecimalObj(0.875), createPercent(87.5), createDecimalObj(0.85)],
+          ansObj: createDecimalObj(0.85)
+        },
+        {
+          subtype: 'oddOneOut',
+          items: [createFraction(1, 1, 8), createDecimalObj(1.125), createPercent(112.5), createFraction(1, 1, 10)],
+          ansObj: createFraction(1, 1, 10)
+        },
+        {
+          subtype: 'oddOneOut',
+          items: [createFraction(0, 9, 20), createDecimalObj(0.45), createPercent(45), createPercent(4.5)],
+          ansObj: createPercent(4.5)
+        },
+        {
+          subtype: 'oddOneOut',
+          items: [createFraction(1, 3, 5), createDecimalObj(1.6), createPercent(160), createDecimalObj(1.06)],
+          ansObj: createDecimalObj(1.06)
+        },
+        {
+          subtype: 'oddOneOut',
+          items: [createFraction(0, 1, 4), createDecimalObj(0.25), createPercent(25), createFraction(0, 1, 5)],
+          ansObj: createFraction(0, 1, 5)
+        },
+        {
+          subtype: 'oddOneOut',
+          items: [createFraction(2, 1, 2), createDecimalObj(2.5), createPercent(250), createPercent(205)],
+          ansObj: createPercent(205)
+        }
+      ].map(s => {
+        if (s.targetObj && numObjToStr(s.targetObj) === '17/40' || (s.ansObj && numObjToStr(s.ansObj) === '17/40')) {
+          const f425 = createFraction(0, 17, 20);
+          return {
+            ...s,
+            targetObj: createPercent(85),
+            items: [createFraction(0, 17, 20), createDecimalObj(0.8), createPercent(8.5), createFraction(0, 7, 8)],
+            ansObj: f425
+          };
+        }
+        return s;
+      });
+
+      const samePool = shuffleArray(hardSeeds.filter(s => s.subtype === 'sameTarget'));
+      const diffPool = shuffleArray(hardSeeds.filter(s => s.subtype === 'oddOneOut'));
+      const hardCandidates = Math.random() > 0.5
+        ? [samePool[0], diffPool[0], samePool[1], diffPool[1], samePool[2], diffPool[2]]
+        : [diffPool[0], samePool[0], diffPool[1], samePool[1], diffPool[2], samePool[2]];
+
+      for (const seed of hardCandidates) {
+        if (!seed || questions.length >= 10) break;
+        const items = shuffleArray(seed.items);
+        const sortedSig = [...items].map(i => numObjToStr(i)).sort().join(',');
+        const targetSig = seed.targetObj ? numObjToStr(seed.targetObj) : 'odd';
+        const sig = `hard|${seed.subtype}|${targetSig}|${sortedSig}`;
+        if (canAddQuestion(sig, false)) {
+          questions.push({
+            level: 'hard',
+            type: seed.subtype,
+            targetObj: seed.targetObj || null,
+            items,
+            ans: numObjToStr(seed.ansObj),
+            ansObj: seed.ansObj
+          });
+        }
+      }
+
+      guard = 0;
+      while (questions.length < 10 && guard < 400) {
+        guard++;
+        const baseFrac = generateRandomFraction(0.1, 2.8, TERMINATING_UNIT2_DENOMS);
+        const exactVal = baseFrac.val;
+        const decEq = createDecimalObj(exactVal);
+        const pctEq = createPercent(exactVal * 100);
+        const nearVal = Math.max(0.05, exactVal + (Math.random() > 0.5 ? 0.05 : -0.05));
+        const nearObj = Math.random() > 0.5 ? createDecimalObj(nearVal) : createPercent(nearVal * 100);
+        if (valKey(nearObj.val) === valKey(exactVal)) continue;
+
+        const isSame = questions.length % 2 === 1;
+        if (isSame) {
+          const nearFrac = generateRandomFraction(Math.max(0.05, exactVal - 0.15), exactVal + 0.15, ALLOWED_UNIT2_DENOMS);
+          if (valKey(nearFrac.val) === valKey(exactVal)) continue;
+          const fixedItems = shuffleArray([
+            pctEq,
+            createDecimalObj(exactVal + 0.04),
+            nearFrac,
+            createPercent((exactVal + 0.08) * 100)
+          ]);
+          const sig = `hard|sameTarget|${numObjToStr(baseFrac)}|${fixedItems.map(i => numObjToStr(i)).sort().join(',')}`;
+          if (canAddQuestion(sig, true)) {
+            questions.push({
+              level: 'hard',
+              type: 'sameTarget',
+              targetObj: baseFrac,
+              items: fixedItems,
+              ans: numObjToStr(pctEq),
+              ansObj: pctEq
+            });
+          }
+        } else {
+          const items = shuffleArray([baseFrac, decEq, pctEq, nearObj]);
+          const sig = `hard|oddOneOut|odd|${items.map(i => numObjToStr(i)).sort().join(',')}`;
+          if (canAddQuestion(sig, true)) {
+            questions.push({
+              level: 'hard',
+              type: 'oddOneOut',
+              targetObj: null,
+              items,
+              ans: numObjToStr(nearObj),
+              ansObj: nearObj
+            });
+          }
+        }
+      }
+
+      questions.forEach(q => {
+        const s = `${q.level}|${q.type}|${q.items.map(i => numObjToStr(i)).sort().join(',')}`;
+        recentCompareSigs.add(s);
+      });
+      if (recentCompareSigs.size > 120) {
+        recentCompareSigs = new Set(Array.from(recentCompareSigs).slice(-60));
+      }
+    }
+
+    // ==================== 單元一：圖像化練習題庫與出題 ====================
+    function buildVisualItem(cfg) {
+      const g = gcd(cfg.rawNum, cfg.rawDen);
+      const simpNum = cfg.rawNum / g;
+      const simpDen = cfg.rawDen / g;
+      const val = simpNum / simpDen;
+      const decStr = toFixed2(val).toString();
+      const pctNum = Math.round(val * 10000) / 100;
+      const pctStr = `${pctNum}%`;
+
+      return {
+        ...cfg,
+        type: 'visual',
+        simpNum,
+        simpDen,
+        fracStr: `${simpNum}/${simpDen}`,
+        decStr,
+        pctNum,
+        pctStr,
+        ans: `${simpNum}/${simpDen} , ${decStr} , ${pctStr}`
+      };
+    }
+
+    function getVisualPools() {
+      // 1. 初階題庫：百格 (10x10) / 十條 (1x10)，各種著色數量與排列方式（小六心算有限小數）
+      const easySpecs = [
+        // 連續排列百格
+        { id: 'e_g100_c1', shape: 'grid100_contig', shaded: 48, rawNum: 48, rawDen: 100, color: '#7cb342' },
+        { id: 'e_g100_c2', shape: 'grid100_contig', shaded: 35, rawNum: 35, rawDen: 100, color: '#29b6f6' },
+        { id: 'e_g100_c3', shape: 'grid100_contig', shaded: 64, rawNum: 64, rawDen: 100, color: '#ffa726' },
+        { id: 'e_g100_c4', shape: 'grid100_contig', shaded: 25, rawNum: 25, rawDen: 100, color: '#ab47bc' },
+        { id: 'e_g100_c5', shape: 'grid100_contig', shaded: 75, rawNum: 75, rawDen: 100, color: '#26a69a' },
+        { id: 'e_g100_c6', shape: 'grid100_contig', shaded: 15, rawNum: 15, rawDen: 100, color: '#ec407a' },
+        { id: 'e_g100_c7', shape: 'grid100_contig', shaded: 82, rawNum: 82, rawDen: 100, color: '#5c6bc0' },
+        { id: 'e_g100_c8', shape: 'grid100_contig', shaded: 45, rawNum: 45, rawDen: 100, color: '#8d6e63' },
+        { id: 'e_g100_c9', shape: 'grid100_contig', shaded: 56, rawNum: 56, rawDen: 100, color: '#00acc1' },
+        { id: 'e_g100_c10', shape: 'grid100_contig', shaded: 8, rawNum: 8, rawDen: 100, color: '#ff7043' },
+        { id: 'e_g100_c11', shape: 'grid100_contig', shaded: 95, rawNum: 95, rawDen: 100, color: '#66bb6a' },
+        { id: 'e_g100_c12', shape: 'grid100_contig', shaded: 12, rawNum: 12, rawDen: 100, color: '#42a5f5' },
+        { id: 'e_g100_c13', shape: 'grid100_contig', shaded: 68, rawNum: 68, rawDen: 100, color: '#ffa726' },
+        { id: 'e_g100_c14', shape: 'grid100_contig', shaded: 85, rawNum: 85, rawDen: 100, color: '#7e57c2' },
+
+        // 圖案排列百格（角落與對角線）
+        { id: 'e_g100_p1', shape: 'grid100_pattern', cornerSize: 2, diagCount: 6, rawNum: 14, rawDen: 100, color: '#fbc02d' },
+        { id: 'e_g100_p2', shape: 'grid100_pattern', cornerSize: 3, diagCount: 4, rawNum: 22, rawDen: 100, color: '#26c6da' },
+        { id: 'e_g100_p3', shape: 'grid100_pattern', cornerSize: 3, diagCount: 0, rawNum: 18, rawDen: 100, color: '#ec407a' },
+        { id: 'e_g100_p4', shape: 'grid100_pattern', cornerSize: 4, diagCount: 0, rawNum: 32, rawDen: 100, color: '#7cb342' },
+        { id: 'e_g100_p5', shape: 'grid100_pattern', cornerSize: 2, diagCount: 0, rawNum: 8, rawDen: 100, color: '#ff7043' },
+        { id: 'e_g100_p6', shape: 'grid100_pattern', cornerSize: 0, diagCount: 10, rawNum: 10, rawDen: 100, color: '#5c6bc0' },
+        { id: 'e_g100_p7', shape: 'grid100_pattern', cornerSize: 4, diagCount: 2, rawNum: 34, rawDen: 100, color: '#ffa726' },
+
+        // 對稱方塊百格
+        { id: 'e_g100_b1', shape: 'grid100_block', cols: [0, 1, 2, 3], rows: [0, 1, 2, 3, 4, 5], rawNum: 24, rawDen: 100, color: '#42a5f5' },
+        { id: 'e_g100_b2', shape: 'grid100_block', cols: [2, 3, 4, 5, 6, 7], rows: [2, 3, 4, 5, 6, 7], rawNum: 36, rawDen: 100, color: '#66bb6a' },
+        { id: 'e_g100_b3', shape: 'grid100_block', cols: [0, 1, 2, 3, 4], rows: [0, 1, 2, 3, 4, 5, 6, 7, 8], rawNum: 45, rawDen: 100, color: '#ab47bc' },
+        { id: 'e_g100_b4', shape: 'grid100_block', cols: [1, 2, 3, 4, 5, 6, 7, 8], rows: [1, 2, 3, 4, 5, 6, 7, 8], rawNum: 64, rawDen: 100, color: '#26a69a' },
+        { id: 'e_g100_b5', shape: 'grid100_block', cols: [0, 1, 2, 3, 4, 5, 6], rows: [0, 1, 2, 3, 4, 5], rawNum: 42, rawDen: 100, color: '#ec407a' },
+
+        // 十條 (1x10)
+        { id: 'e_b10_1', shape: 'bar10', shadedIndices: [0, 4, 8, 9], rawNum: 4, rawDen: 10, color: '#e1bee7' },
+        { id: 'e_b10_2', shape: 'bar10', shadedIndices: [0, 1, 2, 3, 4, 5], rawNum: 6, rawDen: 10, color: '#4dd0e1' },
+        { id: 'e_b10_3', shape: 'bar10', shadedIndices: [1, 3, 5, 7, 9], rawNum: 5, rawDen: 10, color: '#aed581' },
+        { id: 'e_b10_4', shape: 'bar10', shadedIndices: [0, 2, 7], rawNum: 3, rawDen: 10, color: '#ffb74d' },
+        { id: 'e_b10_5', shape: 'bar10', shadedIndices: [0, 1, 2, 4, 5, 7, 8, 9], rawNum: 8, rawDen: 10, color: '#64b5f6' },
+        { id: 'e_b10_6', shape: 'bar10', shadedIndices: [2, 6], rawNum: 2, rawDen: 10, color: '#f06292' },
+        { id: 'e_b10_7', shape: 'bar10', shadedIndices: [0, 1, 2, 3, 5, 6, 8], rawNum: 7, rawDen: 10, color: '#9575cd' },
+        { id: 'e_b10_8', shape: 'bar10', shadedIndices: [0, 1, 2, 3, 4, 5, 6, 7, 8], rawNum: 9, rawDen: 10, color: '#4db6ac' },
+        { id: 'e_b10_9', shape: 'bar10', shadedIndices: [4], rawNum: 1, rawDen: 10, color: '#ff8a65' }
+      ];
+
+      // 2. 中階題庫：均分格 / 圖形（長條、圓形、網格、三角形），全部為有限小數（小六心算程度）
+      const mediumSpecs = [
+        { id: 'm_bar_1', shape: 'barN', total: 5, shadedIndices: [0, 1, 2, 3], rawNum: 4, rawDen: 5, color: '#2e9e44' },
+        { id: 'm_bar_2', shape: 'barN', total: 5, shadedIndices: [0, 2], rawNum: 2, rawDen: 5, color: '#29b6f6' },
+        { id: 'm_bar_3', shape: 'barN', total: 5, shadedIndices: [1, 2, 4], rawNum: 3, rawDen: 5, color: '#ffa726' },
+        { id: 'm_bar_4', shape: 'barN', total: 4, shadedIndices: [0, 1, 3], rawNum: 3, rawDen: 4, color: '#7e57c2' },
+        { id: 'm_bar_5', shape: 'barN', total: 4, shadedIndices: [1], rawNum: 1, rawDen: 4, color: '#ec407a' },
+        { id: 'm_bar_6', shape: 'barN', total: 8, shadedIndices: [0, 2, 5], rawNum: 3, rawDen: 8, color: '#00acc1' },
+        { id: 'm_bar_7', shape: 'barN', total: 8, shadedIndices: [0, 1, 3, 5, 7], rawNum: 5, rawDen: 8, color: '#66bb6a' },
+        { id: 'm_bar_8', shape: 'barN', total: 8, shadedIndices: [0, 1, 2, 3, 4, 6, 7], rawNum: 7, rawDen: 8, color: '#ff7043' },
+        { id: 'm_pie_1', shape: 'pieN', total: 8, shadedIndices: [0, 1, 3, 4, 6], rawNum: 5, rawDen: 8, color: '#9fa8da' },
+        { id: 'm_pie_2', shape: 'pieN', total: 8, shadedIndices: [0, 2, 5], rawNum: 3, rawDen: 8, color: '#4dd0e1' },
+        { id: 'm_pie_3', shape: 'pieN', total: 8, shadedIndices: [0, 1, 2, 4, 5, 6], rawNum: 6, rawDen: 8, color: '#81c784' },
+        { id: 'm_pie_4', shape: 'pieN', total: 8, shadedIndices: [1, 3, 4, 5, 6, 7, 0], rawNum: 7, rawDen: 8, color: '#ffb74d' },
+        { id: 'm_pie_5', shape: 'pieN', total: 4, shadedIndices: [0, 2, 3], rawNum: 3, rawDen: 4, color: '#f06292' },
+        { id: 'm_pie_6', shape: 'pieN', total: 5, shadedIndices: [0, 1, 3], rawNum: 3, rawDen: 5, color: '#64b5f6' },
+        { id: 'm_pie_7', shape: 'pieN', total: 5, shadedIndices: [1, 4], rawNum: 2, rawDen: 5, color: '#ba68c8' },
+        { id: 'm_pie_8', shape: 'pieN', total: 10, shadedIndices: [0, 2, 4, 6, 7, 8, 9], rawNum: 7, rawDen: 10, color: '#4db6ac' },
+        { id: 'm_grid_1', shape: 'gridRC', rows: 5, cols: 2, shadedCells: [[0,0],[1,1],[2,1],[4,0]], rawNum: 4, rawDen: 10, color: '#8bc34a' },
+        { id: 'm_grid_2', shape: 'gridRC', rows: 5, cols: 2, shadedCells: [[0,0],[0,1],[1,0],[2,1],[3,0],[4,1],[4,0]], rawNum: 7, rawDen: 10, color: '#29b6f6' },
+        { id: 'm_grid_3', shape: 'gridRC', rows: 4, cols: 2, shadedCells: [[0,0],[1,1],[2,0],[3,1],[0,1]], rawNum: 5, rawDen: 8, color: '#ffa726' },
+        { id: 'm_grid_4', shape: 'gridRC', rows: 4, cols: 2, shadedCells: [[0,1],[2,0],[3,1]], rawNum: 3, rawDen: 8, color: '#ab47bc' },
+        { id: 'm_grid_5', shape: 'gridRC', rows: 4, cols: 5, shadedCells: [[0,0],[0,1],[0,2],[1,1],[1,2],[2,3],[3,4]], rawNum: 7, rawDen: 20, color: '#26a69a' },
+        { id: 'm_grid_6', shape: 'gridRC', rows: 4, cols: 5, shadedCells: [[0,0],[0,2],[0,4],[1,1],[1,3],[2,0],[2,2],[2,4],[3,1],[3,3],[3,4]], rawNum: 11, rawDen: 20, color: '#ec407a' },
+        { id: 'm_tri_1', shape: 'tri16', shadedTris: [4,5,6,7,10,11], rawNum: 6, rawDen: 16, color: '#039be5' },
+        { id: 'm_tri_2', shape: 'tri16', shadedTris: [0,4,5,6,11,12,13,14], rawNum: 8, rawDen: 16, color: '#43a047' },
+        { id: 'm_tri_3', shape: 'tri16', shadedTris: [0,1,2,3], rawNum: 4, rawDen: 16, color: '#fb8c00' },
+        { id: 'm_tri_4', shape: 'tri16', shadedTris: [1,2,3,4,5,6,7,8,9,10,11,12], rawNum: 12, rawDen: 16, color: '#8e24aa' },
+        { id: 'm_tri_5', shape: 'tri4', shadedTris: [0, 2, 3], rawNum: 3, rawDen: 4, color: '#fbc02d' },
+        { id: 'm_tri_6', shape: 'tri4', shadedTris: [1], rawNum: 1, rawDen: 4, color: '#00acc1' }
+      ];
+
+      // 3. 高階題庫：均分但未有完整分割線的圖形（所有長方形採用8小長方形再對角線分成16個全等三角形，著色偶數份確保有限小數）
+      const hardSpecs = [
+        {
+          id: 'h_cross_half',
+          shape: 'cross_half',
+          rawNum: 1,
+          rawDen: 2,
+          color: '#039be5',
+          noteZh: '十字形由 5 個相等正方形組成：上下兩格全塗色（共 2 格），中央正方形沿對角線塗色一半（0.5 格），合共 2.5 ÷ 5 = 1/2。',
+          noteEn: 'The cross consists of 5 equal squares: top and bottom squares are fully shaded (2), plus half of the center square (0.5), giving 2.5 / 5 = 1/2.'
+        },
+        {
+          id: 'h_cross_two_fifths',
+          shape: 'cross_two_fifths',
+          rawNum: 2,
+          rawDen: 5,
+          color: '#26a69a',
+          noteZh: '十字形可等分為 5 個相等的正方形（開啟輔助線後清晰可見），其中 2 個正方形塗上顏色，佔整體的 2/5。',
+          noteEn: 'The cross can be divided into 5 equal squares (as shown by the guide lines), with 2 squares shaded, giving 2/5.'
+        },
+        {
+          id: 'h_cross_three_tenths',
+          shape: 'cross_three_tenths',
+          rawNum: 3,
+          rawDen: 10,
+          color: '#ab47bc',
+          noteZh: '十字形由 5 個相等正方形組成，每個正方形可對半分為 2 個小長方形（共 10 份）。塗色部分佔 1 個完整正方形（2 份）加半個正方形（1 份），合共 3/10。',
+          noteEn: 'Each of the 5 equal squares splits into 2 halves (10 equal parts total). Shading 1 full square (2 parts) plus 1 half (1 part) gives 3/10.'
+        },
+        {
+          id: 'h_rect16_quarter',
+          shape: 'rect16_tris',
+          shadedTris: [0, 1, 2, 3],
+          rawNum: 4,
+          rawDen: 16,
+          color: '#43a047',
+          noteZh: '將大長方形先分成 8 個小長方形，再用對角線分成 16 個全等直角三角形；塗色部分佔 4 個三角形，即 4/16 = 1/4。',
+          noteEn: 'Divide the rectangle into 8 small rectangles and draw diagonals to form 16 equal right triangles. 4 triangles are shaded: 4/16 = 1/4.'
+        },
+        {
+          id: 'h_rect16_three_eighths',
+          shape: 'rect16_tris',
+          shadedTris: [0, 1, 2, 8, 9, 10],
+          rawNum: 6,
+          rawDen: 16,
+          color: '#00acc1',
+          noteZh: '將大長方形先分成 8 個小長方形，再用對角線分成 16 個全等直角三角形；塗色部分佔 6 個三角形，即 6/16 = 3/8。',
+          noteEn: 'Divide the rectangle into 8 small rectangles and draw diagonals to form 16 equal right triangles. 6 triangles are shaded: 6/16 = 3/8.'
+        },
+        {
+          id: 'h_rect16_five_eighths',
+          shape: 'rect16_tris',
+          shadedTris: [0, 1, 2, 3, 4, 8, 9, 10, 11, 12],
+          rawNum: 10,
+          rawDen: 16,
+          color: '#fb8c00',
+          noteZh: '將大長方形先分成 8 個小長方形，再用對角線分成 16 個全等直角三角形；塗色部分佔 10 個三角形，即 10/16 = 5/8。',
+          noteEn: 'Divide the rectangle into 8 small rectangles and draw diagonals to form 16 equal right triangles. 10 triangles are shaded: 10/16 = 5/8.'
+        },
+        {
+          id: 'h_rect16_seven_eighths',
+          shape: 'rect16_tris',
+          shadedTris: [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14],
+          rawNum: 14,
+          rawDen: 16,
+          color: '#5c6bc0',
+          noteZh: '將大長方形先分成 8 個小長方形，再用對角線分成 16 個全等直角三角形；塗色部分佔 14 個三角形，即 14/16 = 7/8。',
+          noteEn: 'Divide the rectangle into 8 small rectangles and draw diagonals to form 16 equal right triangles. 14 triangles are shaded: 14/16 = 7/8.'
+        },
+        {
+          id: 'h_rect16_half_diag',
+          shape: 'rect16_tris',
+          shadedTris: [0, 2, 4, 6, 9, 11, 13, 15],
+          rawNum: 8,
+          rawDen: 16,
+          color: '#ec407a',
+          noteZh: '將大長方形先分成 8 個小長方形，再用對角線分成 16 個全等直角三角形；塗色部分佔 8 個三角形，即 8/16 = 1/2。',
+          noteEn: 'Divide the rectangle into 8 small rectangles and draw diagonals to form 16 equal right triangles. 8 triangles are shaded: 8/16 = 1/2.'
+        },
+        {
+          id: 'h_sq_eighth',
+          shape: 'sq_eighth_corner',
+          rawNum: 1,
+          rawDen: 8,
+          color: '#ec407a',
+          noteZh: '將正方形十字等分為 4 個小正方形，再各自沿對角線分成 8 個全等三角形；粉紅色三角形只佔其中 1 份，即 1/8。',
+          noteEn: 'Divide the square into 4 quarters and draw diagonals to get 8 equal triangles. The shaded triangle is 1 out of 8 equal parts: 1/8.'
+        },
+        {
+          id: 'h_sq_three_eighths',
+          shape: 'sq_three_eighths',
+          rawNum: 3,
+          rawDen: 8,
+          color: '#7cb342',
+          noteZh: '將正方形十字等分為 4 個小正方形，再各自沿對角線分成 8 個全等三角形；塗色部分佔 3 個三角形，即 3/8。',
+          noteEn: 'Divide the square into 4 quarters and draw diagonals to get 8 equal triangles. 3 triangles are shaded: 3/8.'
+        },
+        {
+          id: 'h_sq_five_eighths',
+          shape: 'sq_five_eighths',
+          rawNum: 5,
+          rawDen: 8,
+          color: '#ffa726',
+          noteZh: '將正方形十字等分為 4 個小正方形，再各自沿對角線分成 8 個全等三角形；塗色部分佔 5 個三角形，即 5/8。',
+          noteEn: 'Divide the square into 4 quarters and draw diagonals to get 8 equal triangles. 5 triangles are shaded: 5/8.'
+        },
+        {
+          id: 'h_pinwheel_quarter',
+          shape: 'pinwheel_quarter',
+          rawNum: 1,
+          rawDen: 4,
+          color: '#8e24aa',
+          noteZh: '由正方形中心向四角連接對角線，可將正方形平分為 4 個全等大三角形；塗色部分佔其中 1 份，即 1/4。',
+          noteEn: 'Drawing both diagonals from the center divides the square into 4 congruent triangles; 1 triangle is shaded, which is 1/4.'
+        },
+        {
+          id: 'h_hex_half',
+          shape: 'hex_half',
+          rawNum: 1,
+          rawDen: 2,
+          color: '#ffa726',
+          noteZh: '將正六邊形從中心連接各頂點，可等分為 6 個全等正三角形；塗色部分佔其中 3 個三角形，即 3/6 = 1/2。',
+          noteEn: 'Connecting the vertices of the regular hexagon to its center forms 6 equal triangles; 3 are shaded, giving 3/6 = 1/2.'
+        },
+        {
+          id: 'h_hex_two_thirds',
+          shape: 'hex_two_thirds',
+          rawNum: 2,
+          rawDen: 3,
+          color: '#29b6f6',
+          noteZh: '將正六邊形從中心連接各頂點，可等分為 6 個全等正三角形；塗色部分佔其中 4 個三角形，即 4/6 = 2/3。',
+          noteEn: 'Connecting the vertices of the regular hexagon to its center forms 6 equal triangles; 4 are shaded, giving 4/6 = 2/3.'
+        }
+      ];
+
+      return {
+        easy: easySpecs.map(s => buildVisualItem({ ...s, level: 'easy' })),
+        medium: mediumSpecs.map(s => buildVisualItem({ ...s, level: 'medium' })),
+        hard: hardSpecs.map(s => buildVisualItem({ ...s, level: 'hard' }))
+      };
+    }
+
+    function pickVisualNonRepeating(pool, count, usedIds, usedAnsSigs) {
+      const picked = [];
+      const freshFirst = [
+        ...shuffleArray(pool.filter(item => !recentVisualIds.has(item.id))),
+        ...shuffleArray(pool.filter(item => recentVisualIds.has(item.id)))
+      ];
+
+      for (const item of freshFirst) {
+        if (picked.length >= count) break;
+        if (usedIds.has(item.id)) continue;
+        if (usedAnsSigs.has(item.ans)) continue;
+        usedIds.add(item.id);
+        usedAnsSigs.add(item.ans);
+        picked.push(item);
+      }
+
+      if (picked.length < count) {
+        for (const item of freshFirst) {
+          if (picked.length >= count) break;
+          if (usedIds.has(item.id)) continue;
+          usedIds.add(item.id);
+          picked.push(item);
+        }
+      }
+      return picked;
+    }
+
+    function generateVisualQuestions() {
+      const pools = getVisualPools();
+      const usedIds = new Set();
+      const usedAnsSigs = new Set();
+
+      const easyPicked = pickVisualNonRepeating(pools.easy, 4, usedIds, usedAnsSigs);
+      const medPicked = pickVisualNonRepeating(pools.medium, 3, usedIds, usedAnsSigs);
+      const hardPicked = pickVisualNonRepeating(pools.hard, 3, usedIds, usedAnsSigs);
+
+      questions = [...easyPicked, ...medPicked, ...hardPicked];
+
+      questions.forEach(q => recentVisualIds.add(q.id));
+      if (recentVisualIds.size > 45) {
+        recentVisualIds = new Set(Array.from(recentVisualIds).slice(-25));
+      }
+    }
+
+    // 繪製單元一幾何圖形 SVG
+    function renderVisualSVG(q, showSplitGuide = false) {
+      const stroke = '#1e293b';
+      const sw = 1.6;
+      const guideColor = '#e53e3e';
+      const guideAttrs = `stroke="${guideColor}" stroke-width="2" stroke-dasharray="4 3" fill="none"`;
+
+      if (q.shape === 'grid100_contig') {
+        let cells = '';
+        for (let r = 0; r < 10; r++) {
+          for (let c = 0; c < 10; c++) {
+            const idx = r * 10 + c;
+            const fill = idx < q.shaded ? q.color : '#ffffff';
+            cells += `<rect x="${10 + c * 14}" y="${10 + r * 14}" width="14" height="14" fill="${fill}" stroke="${stroke}" stroke-width="1"/>`;
+          }
+        }
+        return `<div class="visual-svg-wrapper"><svg viewBox="0 0 160 160">${cells}<rect x="10" y="10" width="140" height="140" fill="none" stroke="${stroke}" stroke-width="2"/></svg></div>`;
+      }
+
+      if (q.shape === 'grid100_pattern') {
+        const shadedSet = new Set();
+        const cs = q.cornerSize || 0;
+        for (let r = 0; r < cs; r++) {
+          for (let c = 0; c < cs; c++) {
+            shadedSet.add(`${r},${c}`);
+            shadedSet.add(`${9 - r},${9 - c}`);
+          }
+        }
+        const dc = q.diagCount || 0;
+        for (let i = 0; i < dc; i++) {
+          const pos = cs + i;
+          if (pos < 10) shadedSet.add(`${pos},${pos}`);
+        }
+        let cells = '';
+        for (let r = 0; r < 10; r++) {
+          for (let c = 0; c < 10; c++) {
+            const fill = shadedSet.has(`${r},${c}`) ? q.color : '#ffffff';
+            cells += `<rect x="${10 + c * 14}" y="${10 + r * 14}" width="14" height="14" fill="${fill}" stroke="${stroke}" stroke-width="1"/>`;
+          }
+        }
+        return `<div class="visual-svg-wrapper"><svg viewBox="0 0 160 160">${cells}<rect x="10" y="10" width="140" height="140" fill="none" stroke="${stroke}" stroke-width="2"/></svg></div>`;
+      }
+
+      if (q.shape === 'grid100_block') {
+        const colSet = new Set(q.cols || []);
+        const rowSet = new Set(q.rows || []);
+        let cells = '';
+        for (let r = 0; r < 10; r++) {
+          for (let c = 0; c < 10; c++) {
+            const fill = (colSet.has(c) && rowSet.has(r)) ? q.color : '#ffffff';
+            cells += `<rect x="${10 + c * 14}" y="${10 + r * 14}" width="14" height="14" fill="${fill}" stroke="${stroke}" stroke-width="1"/>`;
+          }
+        }
+        return `<div class="visual-svg-wrapper"><svg viewBox="0 0 160 160">${cells}<rect x="10" y="10" width="140" height="140" fill="none" stroke="${stroke}" stroke-width="2"/></svg></div>`;
+      }
+
+      if (q.shape === 'bar10') {
+        const shadedSet = new Set(q.shadedIndices);
+        let bars = '';
+        for (let i = 0; i < 10; i++) {
+          const fill = shadedSet.has(i) ? q.color : '#ffffff';
+          bars += `<rect x="${10 + i * 14}" y="15" width="14" height="130" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
+        }
+        return `<div class="visual-svg-wrapper"><svg viewBox="0 0 160 160">${bars}<rect x="10" y="15" width="140" height="130" fill="none" stroke="${stroke}" stroke-width="2"/></svg></div>`;
+      }
+
+      if (q.shape === 'barN') {
+        const shadedSet = new Set(q.shadedIndices);
+        const w = 180 / q.total;
+        let bars = '';
+        for (let i = 0; i < q.total; i++) {
+          const fill = shadedSet.has(i) ? q.color : '#ffffff';
+          bars += `<rect x="${10 + i * w}" y="20" width="${w}" height="60" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+        }
+        return `<div class="visual-svg-wrapper"><svg viewBox="0 0 200 100">${bars}</svg></div>`;
+      }
+
+      if (q.shape === 'pieN') {
+        const shadedSet = new Set(q.shadedIndices);
+        const cx = 80, cy = 80, r = 64;
+        let slices = '';
+        for (let i = 0; i < q.total; i++) {
+          const a1 = -Math.PI / 2 + (2 * Math.PI * i) / q.total;
+          const a2 = -Math.PI / 2 + (2 * Math.PI * (i + 1)) / q.total;
+          const x1 = (cx + r * Math.cos(a1)).toFixed(2);
+          const y1 = (cy + r * Math.sin(a1)).toFixed(2);
+          const x2 = (cx + r * Math.cos(a2)).toFixed(2);
+          const y2 = (cy + r * Math.sin(a2)).toFixed(2);
+          const fill = shadedSet.has(i) ? q.color : '#ffffff';
+          slices += `<path d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 0 1 ${x2} ${y2} Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+        }
+        return `<div class="visual-svg-wrapper"><svg viewBox="0 0 160 160">${slices}</svg></div>`;
+      }
+
+      if (q.shape === 'gridRC') {
+        const shadedSet = new Set(q.shadedCells.map(([r, c]) => `${r},${c}`));
+        const cw = 150 / q.cols;
+        const ch = 120 / q.rows;
+        let cells = '';
+        for (let r = 0; r < q.rows; r++) {
+          for (let c = 0; c < q.cols; c++) {
+            const fill = shadedSet.has(`${r},${c}`) ? q.color : '#ffffff';
+            cells += `<rect x="${15 + c * cw}" y="${15 + r * ch}" width="${cw}" height="${ch}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+          }
+        }
+        return `<div class="visual-svg-wrapper"><svg viewBox="0 0 180 150">${cells}</svg></div>`;
+      }
+
+      if (q.shape === 'tri16') {
+        const shadedSet = new Set(q.shadedTris);
+        const topX = 90, topY = 12;
+        const dx = 19, dy = 33;
+        let idx = 0;
+        let polys = '';
+        for (let r = 0; r < 4; r++) {
+          const yTop = topY + r * dy;
+          const yBot = topY + (r + 1) * dy;
+          const xStart = topX - r * dx;
+          for (let k = 0; k < 2 * r + 1; k++) {
+            const fill = shadedSet.has(idx) ? q.color : '#ffffff';
+            let pts = '';
+            if (k % 2 === 0) {
+              const m = k / 2;
+              const p1 = `${xStart + m * 2 * dx},${yTop}`;
+              const p2 = `${xStart - dx + m * 2 * dx},${yBot}`;
+              const p3 = `${xStart + dx + m * 2 * dx},${yBot}`;
+              pts = `${p1} ${p2} ${p3}`;
+            } else {
+              const m = (k - 1) / 2;
+              const p1 = `${xStart + m * 2 * dx},${yTop}`;
+              const p2 = `${xStart + (m + 1) * 2 * dx},${yTop}`;
+              const p3 = `${xStart + dx + m * 2 * dx},${yBot}`;
+              pts = `${p1} ${p2} ${p3}`;
+            }
+            polys += `<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>`;
+            idx++;
+          }
+        }
+        return `<div class="visual-svg-wrapper"><svg viewBox="0 0 180 156">${polys}</svg></div>`;
+      }
+
+      if (q.shape === 'tri4') {
+        const shadedSet = new Set(q.shadedTris);
+        const tris = [
+          '90,15 50,82 130,82',
+          '50,82 10,148 90,148',
+          '50,82 130,82 90,148',
+          '130,82 90,148 170,148'
+        ];
+        const polys = tris.map((pts, idx) => `<polygon points="${pts}" fill="${shadedSet.has(idx) ? q.color : '#ffffff'}" stroke="${stroke}" stroke-width="${sw}"/>`).join('');
+        return `<div class="visual-svg-wrapper"><svg viewBox="0 0 180 160">${polys}</svg></div>`;
+      }
+
+      // ==================== 高階圖形（均分但未有完整分割線；錯誤提示或錯誤題解時顯示輔助分割線） ====================
+      if (q.shape === 'cross_half') {
+        const guide = showSplitGuide ? `
+          <line x1="60" y1="56" x2="100" y2="56" ${guideAttrs}/>
+          <line x1="60" y1="96" x2="100" y2="96" ${guideAttrs}/>
+        ` : '';
+        return `
+          <div class="visual-svg-wrapper">
+            <svg viewBox="0 0 160 152">
+              <rect x="60" y="16" width="40" height="40" fill="${q.color}" stroke="${stroke}" stroke-width="${sw}"/>
+              <rect x="20" y="56" width="40" height="40" fill="#ffffff" stroke="${stroke}" stroke-width="${sw}"/>
+              <rect x="100" y="56" width="40" height="40" fill="#ffffff" stroke="${stroke}" stroke-width="${sw}"/>
+              <polygon points="60,56 100,56 100,96" fill="${q.color}" stroke="${stroke}" stroke-width="${sw}"/>
+              <polygon points="60,56 60,96 100,96" fill="#ffffff" stroke="${stroke}" stroke-width="${sw}"/>
+              <rect x="60" y="96" width="40" height="40" fill="${q.color}" stroke="${stroke}" stroke-width="${sw}"/>
+              ${guide}
+            </svg>
+          </div>
+        `;
+      }
+
+      if (q.shape === 'cross_two_fifths') {
+        const guide = showSplitGuide ? `
+          <line x1="60" y1="56" x2="60" y2="96" ${guideAttrs}/>
+          <line x1="100" y1="56" x2="100" y2="96" ${guideAttrs}/>
+          <line x1="60" y1="56" x2="100" y2="56" ${guideAttrs}/>
+          <line x1="60" y1="96" x2="100" y2="96" ${guideAttrs}/>
+        ` : '';
+        return `
+          <div class="visual-svg-wrapper">
+            <svg viewBox="0 0 160 152">
+              <rect x="60" y="16" width="40" height="40" fill="#ffffff" stroke="${stroke}" stroke-width="${sw}"/>
+              <rect x="20" y="56" width="40" height="40" fill="${q.color}" stroke="${stroke}" stroke-width="${sw}"/>
+              <rect x="60" y="56" width="40" height="40" fill="#ffffff"/>
+              <rect x="100" y="56" width="40" height="40" fill="${q.color}" stroke="${stroke}" stroke-width="${sw}"/>
+              <rect x="60" y="96" width="40" height="40" fill="#ffffff" stroke="${stroke}" stroke-width="${sw}"/>
+              <line x1="60" y1="56" x2="100" y2="56" stroke="${stroke}" stroke-width="${sw}"/>
+              <line x1="60" y1="96" x2="100" y2="96" stroke="${stroke}" stroke-width="${sw}"/>
+              ${guide}
+            </svg>
+          </div>
+        `;
+      }
+
+      if (q.shape === 'cross_three_tenths') {
+        const guide = showSplitGuide ? `
+          <line x1="60" y1="56" x2="60" y2="96" ${guideAttrs}/>
+          <line x1="100" y1="56" x2="100" y2="96" ${guideAttrs}/>
+          <line x1="60" y1="56" x2="100" y2="56" ${guideAttrs}/>
+          <line x1="60" y1="96" x2="100" y2="96" ${guideAttrs}/>
+          <line x1="80" y1="16" x2="80" y2="136" ${guideAttrs}/>
+          <line x1="40" y1="56" x2="40" y2="96" ${guideAttrs}/>
+          <line x1="120" y1="56" x2="120" y2="96" ${guideAttrs}/>
+        ` : '';
+        return `
+          <div class="visual-svg-wrapper">
+            <svg viewBox="0 0 160 152">
+              <rect x="60" y="16" width="40" height="40" fill="${q.color}" stroke="${stroke}" stroke-width="${sw}"/>
+              <rect x="20" y="56" width="40" height="40" fill="#ffffff" stroke="${stroke}" stroke-width="${sw}"/>
+              <rect x="60" y="56" width="40" height="40" fill="#ffffff"/>
+              <rect x="100" y="56" width="20" height="40" fill="${q.color}"/>
+              <rect x="120" y="56" width="20" height="40" fill="#ffffff"/>
+              <rect x="100" y="56" width="40" height="40" fill="none" stroke="${stroke}" stroke-width="${sw}"/>
+              <rect x="60" y="96" width="40" height="40" fill="#ffffff" stroke="${stroke}" stroke-width="${sw}"/>
+              <line x1="60" y1="56" x2="100" y2="56" stroke="${stroke}" stroke-width="${sw}"/>
+              <line x1="60" y1="96" x2="100" y2="96" stroke="${stroke}" stroke-width="${sw}"/>
+              <line x1="120" y1="56" x2="120" y2="96" stroke="${stroke}" stroke-width="${sw}"/>
+              ${guide}
+            </svg>
+          </div>
+        `;
+      }
+
+      // 長方形：先分成 8 個小長方形 (2列 x 4行)，再用對角線分成 16 個全等直角三角形
+      if (q.shape === 'rect16_tris') {
+        const shadedSet = new Set(q.shadedTris || []);
+        const x0 = 10, y0 = 15, cw = 45, ch = 35;
+        let trisSVG = '';
+        let diagLines = '';
+
+        for (let r = 0; r < 2; r++) {
+          for (let c = 0; c < 4; c++) {
+            const cellIdx = r * 4 + c;
+            const x = x0 + c * cw;
+            const y = y0 + r * ch;
+            const t1 = cellIdx * 2;
+            const t2 = cellIdx * 2 + 1;
+            const p1 = `${x},${y} ${x + cw},${y} ${x + cw},${y + ch}`;
+            const p2 = `${x},${y} ${x},${y + ch} ${x + cw},${y + ch}`;
+            trisSVG += `<polygon points="${p1}" fill="${shadedSet.has(t1) ? q.color : '#ffffff'}"/>`;
+            trisSVG += `<polygon points="${p2}" fill="${shadedSet.has(t2) ? q.color : '#ffffff'}"/>`;
+
+            if (shadedSet.has(t1) !== shadedSet.has(t2)) {
+              diagLines += `<line x1="${x}" y1="${y}" x2="${x + cw}" y2="${y + ch}" stroke="${stroke}" stroke-width="1.4"/>`;
+            }
+          }
+        }
+
+        const guide = showSplitGuide ? `
+          <line x1="55" y1="15" x2="55" y2="85" ${guideAttrs}/>
+          <line x1="145" y1="15" x2="145" y2="85" ${guideAttrs}/>
+          <line x1="10" y1="15" x2="55" y2="50" ${guideAttrs}/>
+          <line x1="55" y1="15" x2="100" y2="50" ${guideAttrs}/>
+          <line x1="100" y1="15" x2="145" y2="50" ${guideAttrs}/>
+          <line x1="145" y1="15" x2="190" y2="50" ${guideAttrs}/>
+          <line x1="10" y1="50" x2="55" y2="85" ${guideAttrs}/>
+          <line x1="55" y1="50" x2="100" y2="85" ${guideAttrs}/>
+          <line x1="100" y1="50" x2="145" y2="85" ${guideAttrs}/>
+          <line x1="145" y1="50" x2="190" y2="85" ${guideAttrs}/>
+        ` : '';
+
+        return `
+          <div class="visual-svg-wrapper">
+            <svg viewBox="0 0 200 100">
+              ${trisSVG}
+              ${diagLines}
+              <line x1="100" y1="15" x2="100" y2="85" stroke="${stroke}" stroke-width="${sw}"/>
+              <line x1="10" y1="50" x2="190" y2="50" stroke="${stroke}" stroke-width="${sw}"/>
+              <rect x="10" y="15" width="180" height="70" fill="none" stroke="${stroke}" stroke-width="2"/>
+              ${guide}
+            </svg>
+          </div>
+        `;
+      }
+
+      if (q.shape === 'sq_eighth_corner') {
+        const guide = showSplitGuide ? `
+          <line x1="80" y1="20" x2="80" y2="140" ${guideAttrs}/>
+          <line x1="20" y1="80" x2="80" y2="80" ${guideAttrs}/>
+          <line x1="20" y1="20" x2="140" y2="140" ${guideAttrs}/>
+          <line x1="140" y1="20" x2="20" y2="140" ${guideAttrs}/>
+        ` : '';
+        return `
+          <div class="visual-svg-wrapper">
+            <svg viewBox="0 0 160 160">
+              <rect x="20" y="20" width="120" height="120" fill="#ffffff" stroke="${stroke}" stroke-width="2"/>
+              <line x1="20" y1="80" x2="80" y2="80" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <polygon points="80,80 140,80 140,140" fill="${q.color}" stroke="${stroke}" stroke-width="${sw}"/>
+              ${guide}
+            </svg>
+          </div>
+        `;
+      }
+
+      if (q.shape === 'sq_three_eighths') {
+        const guide = showSplitGuide ? `
+          <line x1="80" y1="20" x2="80" y2="140" ${guideAttrs}/>
+          <line x1="20" y1="80" x2="140" y2="80" ${guideAttrs}/>
+          <line x1="20" y1="20" x2="140" y2="140" ${guideAttrs}/>
+          <line x1="140" y1="20" x2="20" y2="140" ${guideAttrs}/>
+        ` : '';
+        return `
+          <div class="visual-svg-wrapper">
+            <svg viewBox="0 0 160 160">
+              <rect x="20" y="20" width="120" height="120" fill="#ffffff" stroke="${stroke}" stroke-width="2"/>
+              <rect x="20" y="20" width="60" height="60" fill="${q.color}" stroke="${stroke}" stroke-width="${sw}"/>
+              <polygon points="80,80 140,80 80,140" fill="${q.color}" stroke="${stroke}" stroke-width="${sw}"/>
+              ${guide}
+            </svg>
+          </div>
+        `;
+      }
+
+      if (q.shape === 'sq_five_eighths') {
+        const guide = showSplitGuide ? `
+          <line x1="80" y1="20" x2="80" y2="140" ${guideAttrs}/>
+          <line x1="20" y1="80" x2="140" y2="80" ${guideAttrs}/>
+          <line x1="20" y1="20" x2="140" y2="140" ${guideAttrs}/>
+          <line x1="140" y1="20" x2="20" y2="140" ${guideAttrs}/>
+        ` : '';
+        return `
+          <div class="visual-svg-wrapper">
+            <svg viewBox="0 0 160 160">
+              <rect x="20" y="20" width="120" height="120" fill="#ffffff" stroke="${stroke}" stroke-width="2"/>
+              <rect x="20" y="20" width="60" height="120" fill="${q.color}" stroke="${stroke}" stroke-width="${sw}"/>
+              <polygon points="80,20 140,20 140,80" fill="${q.color}" stroke="${stroke}" stroke-width="${sw}"/>
+              ${guide}
+            </svg>
+          </div>
+        `;
+      }
+
+      if (q.shape === 'pinwheel_quarter') {
+        const guide = showSplitGuide ? `
+          <line x1="20" y1="20" x2="140" y2="140" ${guideAttrs}/>
+          <line x1="140" y1="20" x2="20" y2="140" ${guideAttrs}/>
+        ` : '';
+        return `
+          <div class="visual-svg-wrapper">
+            <svg viewBox="0 0 160 160">
+              <rect x="20" y="20" width="120" height="120" fill="#ffffff" stroke="${stroke}" stroke-width="2"/>
+              <polygon points="80,80 20,20 140,20" fill="${q.color}" stroke="${stroke}" stroke-width="${sw}"/>
+              ${guide}
+            </svg>
+          </div>
+        `;
+      }
+
+      if (q.shape === 'hex_half') {
+        const guide = showSplitGuide ? `
+          <line x1="80" y1="16" x2="80" y2="144" ${guideAttrs}/>
+          <line x1="24.6" y1="48" x2="135.4" y2="112" ${guideAttrs}/>
+          <line x1="135.4" y1="48" x2="24.6" y2="112" ${guideAttrs}/>
+        ` : '';
+        return `
+          <div class="visual-svg-wrapper">
+            <svg viewBox="0 0 160 160">
+              <polygon points="80,16 135.4,48 135.4,112 80,144 24.6,112 24.6,48" fill="#ffffff" stroke="${stroke}" stroke-width="2"/>
+              <polygon points="80,80 80,16 135.4,48 135.4,112 80,144" fill="${q.color}" stroke="${stroke}" stroke-width="${sw}"/>
+              ${guide}
+            </svg>
+          </div>
+        `;
+      }
+
+      if (q.shape === 'hex_two_thirds') {
+        const guide = showSplitGuide ? `
+          <line x1="80" y1="16" x2="80" y2="144" ${guideAttrs}/>
+          <line x1="24.6" y1="48" x2="135.4" y2="112" ${guideAttrs}/>
+          <line x1="135.4" y1="48" x2="24.6" y2="112" ${guideAttrs}/>
+        ` : '';
+        return `
+          <div class="visual-svg-wrapper">
+            <svg viewBox="0 0 160 160">
+              <polygon points="80,16 135.4,48 135.4,112 80,144 24.6,112 24.6,48" fill="#ffffff" stroke="${stroke}" stroke-width="2"/>
+              <polygon points="80,80 80,16 135.4,48 135.4,112 80,144 24.6,112" fill="${q.color}" stroke="${stroke}" stroke-width="${sw}"/>
+              ${guide}
+            </svg>
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    // ==================== 流程與畫面渲染 ====================
+    function startQuiz(unit) {
+      try {
+        currentUnit = unit || currentUnit || 'visual';
+        if (currentUnit === 'visual') {
+          generateVisualQuestions();
+        } else {
+          generateCompareQuestions();
+        }
+        if (!questions || questions.length === 0) {
+          throw new Error('No questions generated');
+        }
+      } catch (e) {
+        console.error(e);
+        generateCompareQuestions();
+      }
+
+      currentQIndex = 0;
+      records = [];
+      startTimeObj = new Date();
+
+      const quizCard = document.querySelector('.quiz-card');
+      if (quizCard) quizCard.classList.remove('shake');
+
+      document.getElementById('page-home').classList.add('hidden');
+      document.getElementById('page-report').classList.add('hidden');
+      document.getElementById('page-quiz').classList.remove('hidden');
+      document.getElementById('lang-toggle-btn').classList.add('hidden');
+
+      loadQuestion();
+    }
+
+    // 單元一作答狀態：直式分數（分子、分母）、小數、百分數
+    let visualInputs = { fracNum: '', fracDen: '', dec: '', pct: '' };
+    let activeVisualSlot = 'fracNum';
+
+    function formatVisualSlotDisplay(slotType, rawStr) {
+      const t = i18n[currentLang];
+      if (slotType === 'frac') {
+        const numActive = activeVisualSlot === 'fracNum' ? 'active-sub' : '';
+        const denActive = activeVisualSlot === 'fracDen' ? 'active-sub' : '';
+        const numText = visualInputs.fracNum ? visualInputs.fracNum : t.numWord;
+        const denText = visualInputs.fracDen ? visualInputs.fracDen : t.denWord;
+        const numPlaceholder = visualInputs.fracNum ? '' : 'placeholder';
+        const denPlaceholder = visualInputs.fracDen ? '' : 'placeholder';
+
+        return `
+          <div class="vfrac-input-wrap">
+            <div class="vfrac-box ${numActive} ${numPlaceholder}" onclick="event.stopPropagation(); setActiveVisualSlot('fracNum')">${numText}</div>
+            <div class="vfrac-line"></div>
+            <div class="vfrac-box ${denActive} ${denPlaceholder}" onclick="event.stopPropagation(); setActiveVisualSlot('fracDen')">${denText}</div>
+          </div>
+        `;
+      }
+      if (!rawStr) return '<span class="slot-placeholder">?</span>';
+      return `<span>${rawStr}</span>`;
+    }
+
+    function loadQuestion() {
+      wrongAttempts = 0;
+      userSelection = null;
+      visualInputs = { fracNum: '', fracDen: '', dec: '', pct: '' };
+      activeVisualSlot = 'fracNum';
+      const q = questions[currentQIndex];
+      const t = i18n[currentLang];
+
+      const quizCard = document.querySelector('.quiz-card');
+      if (quizCard) quizCard.classList.remove('shake');
+
+      document.getElementById('feedback-area').classList.add('hidden');
+      document.getElementById('btn-submit').classList.remove('hidden');
+      document.getElementById('btn-submit').innerText = t.submit;
+      document.getElementById('btn-submit').disabled = true;
+      document.getElementById('btn-next').classList.add('hidden');
+      document.getElementById('btn-next').innerText = t.next;
+
+      document.getElementById('quiz-mode-name').innerText = currentUnit === 'visual' ? t.unit1Tag : t.unit2Tag;
+      document.getElementById('quiz-progress-text').innerText = t.qProg.replace('{n}', currentQIndex + 1);
+
+      const diffTag = document.getElementById('quiz-diff-tag');
+      diffTag.className = `difficulty-tag diff-${q.level}`;
+      diffTag.innerText = t.diff[q.level];
+
+      const promptEl = document.getElementById('q-prompt');
+      const area = document.getElementById('interaction-area');
+      area.innerHTML = '';
+
+      if (q.type === 'visual') {
+        promptEl.innerText = t.prompts.visual;
+        area.innerHTML = `
+          <div id="visual-svg-host">${renderVisualSVG(q, false)}</div>
+          <div class="triple-input-row">
+            <div id="slot-card-frac" class="input-slot-card active-slot" onclick="setActiveVisualSlot('fracNum')">
+              <div class="slot-label">${t.slotLabels.frac}</div>
+              <div id="slot-disp-frac" class="slot-display">${formatVisualSlotDisplay('frac', '')}</div>
+            </div>
+            <div id="slot-card-dec" class="input-slot-card" onclick="setActiveVisualSlot('dec')">
+              <div class="slot-label">${t.slotLabels.dec}</div>
+              <div id="slot-disp-dec" class="slot-display">${formatVisualSlotDisplay('dec', '')}</div>
+            </div>
+            <div id="slot-card-pct" class="input-slot-card" onclick="setActiveVisualSlot('pct')">
+              <div class="slot-label">${t.slotLabels.pct}</div>
+              <div id="slot-disp-pct" class="slot-display">${formatVisualSlotDisplay('pct', '')}</div>
+            </div>
+          </div>
+          <div class="keypad-container" id="visual-keypad">
+            <button type="button" class="key-btn" onclick="pressKeypad('1')">1</button>
+            <button type="button" class="key-btn" onclick="pressKeypad('2')">2</button>
+            <button type="button" class="key-btn" onclick="pressKeypad('3')">3</button>
+            <button type="button" class="key-btn" onclick="pressKeypad('4')">4</button>
+            <button type="button" class="key-btn" onclick="pressKeypad('5')">5</button>
+            <button type="button" class="key-btn" onclick="pressKeypad('6')">6</button>
+            <button type="button" class="key-btn" onclick="pressKeypad('7')">7</button>
+            <button type="button" class="key-btn" onclick="pressKeypad('8')">8</button>
+            <button type="button" class="key-btn" onclick="pressKeypad('9')">9</button>
+            <button type="button" class="key-btn" onclick="pressKeypad('0')">0</button>
+            <button type="button" class="key-btn key-op" onclick="pressKeypad('/')">${t.denWord}</button>
+            <button type="button" class="key-btn key-op" onclick="pressKeypad('.')">.</button>
+            <button type="button" class="key-btn key-op" onclick="pressKeypad('%')">%</button>
+            <button type="button" class="key-btn key-del" onclick="pressKeypad('BACK')">⌫</button>
+            <button type="button" class="key-btn key-del" onclick="pressKeypad('CLR')">${t.clearKey}</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (q.type === 'order3') {
+        promptEl.innerText = q.isAsc ? t.prompts.mediumAsc : t.prompts.mediumDesc;
+        const arrow = q.isAsc ? '<' : '>';
+        area.innerHTML = `
+          <div class="sort-area">
+            <div class="sort-slots" id="sort-slots">
+              <div class="sort-slot" data-index="0" onclick="clickSortSlot(0)"></div>
+              <div class="sort-symbol">${arrow}</div>
+              <div class="sort-slot" data-index="1" onclick="clickSortSlot(1)"></div>
+              <div class="sort-symbol">${arrow}</div>
+              <div class="sort-slot" data-index="2" onclick="clickSortSlot(2)"></div>
+            </div>
+            <div class="sort-sources" id="sort-sources">
+              ${q.items.map((item, idx) => `
+                <button type="button" class="sort-source-btn" data-id="${idx}" data-valstr="${numObjToStr(item)}" onclick="selectSortItem(this, ${idx})">
+                  ${formatNumberObj(item)}
+                </button>
+              `).join('')}
+            </div>
+            <button type="button" class="reset-sort-btn" onclick="resetSort()">${t.resetOrder}</button>
+          </div>
+        `;
+        userSelection = [];
+      } else {
+        if (q.type === 'pick1') {
+          promptEl.innerText = q.isMin ? t.prompts.hardMin : t.prompts.hardMax;
+        } else if (q.type === 'sameTarget') {
+          promptEl.innerHTML = `${t.prompts.hardSame} <span style="display:inline-flex; align-items:center; background:#ebf8ff; color:#1a365d; border:2px solid #90cdf4; padding:4px 14px; border-radius:10px; margin-left:6px; font-size:1.3rem;">${formatNumberObj(q.targetObj)}</span>`;
+        } else if (q.type === 'oddOneOut') {
+          promptEl.innerText = t.prompts.hardDiff;
+        }
+
+        area.innerHTML = `
+          <div class="mc-grid">
+            ${q.items.map((item) => `
+              <button type="button" class="mc-btn" data-val="${numObjToStr(item)}" onclick="selectMcOption(this, '${numObjToStr(item)}')">
+                ${formatNumberObj(item)}
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    // ==================== 單元一輸入與鍵盤互動 ====================
+    function setActiveVisualSlot(slotKey) {
+      if (wrongAttempts >= 2) return;
+      activeVisualSlot = slotKey;
+      const parentCardKey = (slotKey === 'fracNum' || slotKey === 'fracDen') ? 'frac' : slotKey;
+      ['frac', 'dec', 'pct'].forEach(k => {
+        const card = document.getElementById(`slot-card-${k}`);
+        if (card) {
+          card.classList.toggle('active-slot', k === parentCardKey);
+          card.classList.remove('wrong-slot');
+        }
+      });
+      refreshVisualSlotsUI();
+    }
+
+    function pressKeypad(key) {
+      if (wrongAttempts >= 2) return;
+      if (key === '/') {
+        if (activeVisualSlot === 'fracNum' || activeVisualSlot === 'fracDen') {
+          setActiveVisualSlot('fracDen');
+        }
+        return;
+      }
+
+      const curVal = visualInputs[activeVisualSlot] || '';
+
+      if (key === 'CLR') {
+        visualInputs[activeVisualSlot] = '';
+      } else if (key === 'BACK') {
+        visualInputs[activeVisualSlot] = curVal.slice(0, -1);
+      } else {
+        if (key === '.') {
+          if (activeVisualSlot === 'fracNum' || activeVisualSlot === 'fracDen') return;
+          if (curVal.includes('.')) return;
+        }
+        if (key === '%' && activeVisualSlot !== 'pct') return;
+        if (key === '%' && curVal.includes('%')) return;
+        if ((activeVisualSlot === 'fracNum' || activeVisualSlot === 'fracDen') && !/^\d$/.test(key)) return;
+        if (curVal.length >= 9) return;
+        visualInputs[activeVisualSlot] = curVal + key;
+      }
+
+      const parentCardKey = (activeVisualSlot === 'fracNum' || activeVisualSlot === 'fracDen') ? 'frac' : activeVisualSlot;
+      const card = document.getElementById(`slot-card-${parentCardKey}`);
+      if (card) card.classList.remove('wrong-slot');
+
+      refreshVisualSlotsUI();
+    }
+
+    function refreshVisualSlotsUI() {
+      const dispFrac = document.getElementById('slot-disp-frac');
+      const dispDec = document.getElementById('slot-disp-dec');
+      const dispPct = document.getElementById('slot-disp-pct');
+      if (dispFrac) dispFrac.innerHTML = formatVisualSlotDisplay('frac', '');
+      if (dispDec) dispDec.innerHTML = formatVisualSlotDisplay('dec', visualInputs.dec);
+      if (dispPct) dispPct.innerHTML = formatVisualSlotDisplay('pct', visualInputs.pct);
+
+      const allFilled = visualInputs.fracNum.trim().length > 0 &&
+                        visualInputs.fracDen.trim().length > 0 &&
+                        visualInputs.dec.trim().length > 0 &&
+                        visualInputs.pct.trim().length > 0;
+      const btnSubmit = document.getElementById('btn-submit');
+      if (btnSubmit) btnSubmit.disabled = !allFilled;
+    }
+
+    // 嚴格驗證單元一的直式分數、標準小數（需補0且無多餘0）與百分數（必須有%）
+    function evaluateVisualAnswer(q) {
+      const numStr = visualInputs.fracNum.trim();
+      const denStr = visualInputs.fracDen.trim();
+      const decRaw = visualInputs.dec.trim();
+      const pctRaw = visualInputs.pct.trim();
+
+      let fracOk = false;
+      let isUnreduced = false;
+      if (/^\d+$/.test(numStr) && /^\d+$/.test(denStr)) {
+        const n = parseInt(numStr, 10);
+        const d = parseInt(denStr, 10);
+        if (d > 0) {
+          if (n === q.simpNum && d === q.simpDen) {
+            fracOk = true;
+          } else if (n * q.simpDen === d * q.simpNum) {
+            isUnreduced = true;
+          }
+        }
+      }
+
+      // 小數：必須有小數點前的 0（如 0.75），不接受多餘的尾隨 0 或前導多餘 0（如 0.50、00.5、.5 皆不接受）
+      let decOk = false;
+      let decHasExtraZero = false;
+      let decMissingLeadingZero = false;
+      if (/^\.\d+$/.test(decRaw)) {
+        decMissingLeadingZero = true;
+      } else if (/^(0|[1-9]\d*)(\.\d+)?$/.test(decRaw)) {
+        const parsedDec = parseFloat(decRaw);
+        const targetDec = q.simpNum / q.simpDen;
+        if (Math.abs(parsedDec - targetDec) < 1e-6) {
+          if (decRaw === q.decStr) {
+            decOk = true;
+          } else {
+            decHasExtraZero = true;
+          }
+        }
+      } else if (/^0\d+(\.\d+)?$/.test(decRaw)) {
+        decHasExtraZero = true;
+      }
+
+      // 百分數：必須寫上 %
+      let pctOk = false;
+      let pctMissingSymbol = false;
+      if (pctRaw.endsWith('%')) {
+        const numPart = pctRaw.slice(0, -1).trim();
+        if (/^(0|[1-9]\d*)(\.\d+)?$/.test(numPart)) {
+          const parsedPct = parseFloat(numPart);
+          if (Math.abs(parsedPct - q.pctNum) < 1e-4) {
+            if (numPart === q.pctNum.toString()) {
+              pctOk = true;
+            }
+          }
+        }
+      } else if (/^(0|[1-9]\d*)(\.\d+)?$/.test(pctRaw)) {
+        const parsedPct = parseFloat(pctRaw);
+        if (Math.abs(parsedPct - q.pctNum) < 1e-4) {
+          pctMissingSymbol = true;
+        }
+      }
+
+      const fracDisp = (numStr || '?') + '/' + (denStr || '?');
+      return {
+        isCorrect: fracOk && decOk && pctOk,
+        fracOk,
+        isUnreduced,
+        decOk,
+        decHasExtraZero,
+        decMissingLeadingZero,
+        pctOk,
+        pctMissingSymbol,
+        displayStr: `${fracDisp} , ${decRaw || '?'} , ${pctRaw || '?'}`
+      };
+    }
+
+    // ==================== 單元二互動處理 ====================
+    function selectSymbol(sym, btnEl) {
+      if (wrongAttempts >= 2) return;
+      const targetBtn = btnEl || (event ? (event.currentTarget || event.target) : null);
+      if (targetBtn && targetBtn.classList.contains('wrong-selected')) return;
+      userSelection = sym;
+      const circle = document.getElementById('compare-circle');
+      circle.innerText = sym;
+      circle.classList.remove('wrong-selected');
+
+      document.querySelectorAll('.symbol-btn').forEach(b => b.classList.remove('selected'));
+      if (targetBtn) targetBtn.classList.add('selected');
+      document.getElementById('btn-submit').disabled = false;
+    }
+
+    function selectSortItem(btn, idx) {
+      if (wrongAttempts >= 2) return;
+
+      if (btn.classList.contains('used')) {
+        removeSortItemBySourceId(idx);
+        return;
+      }
+
+      document.querySelectorAll('.sort-slot').forEach(s => s.classList.remove('wrong-selected'));
+
+      const q = questions[currentQIndex];
+      const item = q.items[idx];
+      const htmlStr = formatNumberObj(item);
+
+      const slots = document.querySelectorAll('.sort-slot');
+      const emptySlot = Array.from(slots).find(s => !s.classList.contains('filled'));
+
+      if (emptySlot) {
+        emptySlot.innerHTML = htmlStr;
+        emptySlot.classList.add('filled');
+        emptySlot.dataset.sourceId = idx;
+        btn.classList.add('used');
+
+        updateSortSelectionAndSubmit(q);
+      }
+    }
+
+    function removeSortItemBySourceId(sourceId) {
+      if (wrongAttempts >= 2) return;
+      const slot = document.querySelector(`.sort-slot[data-source-id="${sourceId}"]`);
+      if (slot) clearSortSlot(slot);
+    }
+
+    function clickSortSlot(slotIdx) {
+      if (wrongAttempts >= 2) return;
+      const slot = document.querySelector(`.sort-slot[data-index="${slotIdx}"]`);
+      if (slot && slot.dataset.sourceId !== undefined) clearSortSlot(slot);
+    }
+
+    function clearSortSlot(slot) {
+      const sourceId = slot.dataset.sourceId;
+      slot.innerHTML = '';
+      slot.classList.remove('filled', 'wrong-selected', 'correct-selected');
+      delete slot.dataset.sourceId;
+
+      if (sourceId !== undefined) {
+        const btn = document.querySelector(`.sort-source-btn[data-id="${sourceId}"]`);
+        if (btn) btn.classList.remove('used');
+      }
+
+      const q = questions[currentQIndex];
+      updateSortSelectionAndSubmit(q);
+    }
+
+    function updateSortSelectionAndSubmit(q) {
+      userSelection = [];
+      const slots = document.querySelectorAll('.sort-slot');
+      slots.forEach(s => {
+        if (s.classList.contains('filled') && s.dataset.sourceId !== undefined) {
+          const itemIdx = parseInt(s.dataset.sourceId, 10);
+          const item = q.items[itemIdx];
+          if (item) userSelection.push(numObjToStr(item));
+        }
+      });
+
+      if (userSelection.length === 3) {
+        const currentSeq = userSelection.join(',');
+        if (q.lastWrongSeq && q.lastWrongSeq === currentSeq) {
+          document.getElementById('btn-submit').disabled = true;
+        } else {
+          document.getElementById('btn-submit').disabled = false;
+        }
+      } else {
+        document.getElementById('btn-submit').disabled = true;
+      }
+    }
+
+    function resetSort() {
+      if (wrongAttempts >= 2) return;
+      userSelection = [];
+      document.querySelectorAll('.sort-slot').forEach(s => {
+        s.innerHTML = '';
+        s.classList.remove('filled', 'wrong-selected');
+        delete s.dataset.sourceId;
+      });
+      document.querySelectorAll('.sort-source-btn').forEach(b => b.classList.remove('used'));
+      document.getElementById('btn-submit').disabled = true;
+    }
+
+    function selectMcOption(btn, valStr) {
+      if (wrongAttempts >= 2 || btn.classList.contains('wrong-selected')) return;
+      userSelection = valStr;
+      document.querySelectorAll('.mc-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      const q = questions[currentQIndex];
+      if (q && q.lastWrongMc && q.lastWrongMc === valStr) {
+        document.getElementById('btn-submit').disabled = true;
+      } else {
+        document.getElementById('btn-submit').disabled = false;
+      }
+    }
+
+    function highlightWrongSelection(q, visResult) {
+      if (q.type === 'visual' && visResult) {
+        document.getElementById('slot-card-frac')?.classList.toggle('wrong-slot', !visResult.fracOk);
+        document.getElementById('slot-card-dec')?.classList.toggle('wrong-slot', !visResult.decOk);
+        document.getElementById('slot-card-pct')?.classList.toggle('wrong-slot', !visResult.pctOk);
+        return;
+      }
+      if (q.type === 'compare2') {
+        const selectedBtn = document.querySelector('.symbol-btn.selected');
+        if (selectedBtn) {
+          selectedBtn.classList.remove('selected');
+          selectedBtn.classList.add('wrong-selected');
+        }
+        const circle = document.getElementById('compare-circle');
+        if (circle) circle.classList.add('wrong-selected');
+      } else if (q.type === 'order3') {
+        q.lastWrongSeq = userSelection.join(',');
+      } else {
+        q.lastWrongMc = userSelection;
+        const selectedBtn = document.querySelector('.mc-btn.selected');
+        if (selectedBtn) {
+          selectedBtn.classList.remove('selected');
+          selectedBtn.classList.add('wrong-selected');
+        }
+      }
+    }
+
+    function clearWrongInputsForRetry(q, visResult) {
+      if (q.type === 'visual' && visResult) {
+        if (!visResult.fracOk) {
+          visualInputs.fracNum = '';
+          visualInputs.fracDen = '';
+        }
+        if (!visResult.decOk) {
+          visualInputs.dec = '';
+        }
+        if (!visResult.pctOk) {
+          visualInputs.pct = '';
+        }
+        if (!visResult.fracOk) setActiveVisualSlot('fracNum');
+        else if (!visResult.decOk) setActiveVisualSlot('dec');
+        else if (!visResult.pctOk) setActiveVisualSlot('pct');
+        refreshVisualSlotsUI();
+        return;
+      }
+
+      if (q.type === 'compare2') {
+        userSelection = null;
+        const circle = document.getElementById('compare-circle');
+        if (circle) {
+          circle.innerText = '?';
+          circle.classList.remove('wrong-selected');
+        }
+        document.querySelectorAll('.symbol-btn').forEach(b => b.classList.remove('selected'));
+        document.getElementById('btn-submit').disabled = true;
+      } else if (q.type === 'order3') {
+        resetSort();
+      } else {
+        userSelection = null;
+        document.querySelectorAll('.mc-btn').forEach(b => b.classList.remove('selected'));
+        document.getElementById('btn-submit').disabled = true;
+      }
+    }
+
+    function showCorrectAnswerUI(q) {
+      if (q.type === 'visual') {
+        ['frac', 'dec', 'pct'].forEach(k => {
+          const card = document.getElementById(`slot-card-${k}`);
+          if (card) {
+            card.classList.remove('active-slot', 'wrong-slot');
+            card.classList.add('correct-slot');
+          }
+        });
+        const dispFrac = document.getElementById('slot-disp-frac');
+        const dispDec = document.getElementById('slot-disp-dec');
+        const dispPct = document.getElementById('slot-disp-pct');
+        if (dispFrac) {
+          dispFrac.innerHTML = `
+            <div class="vfrac-input-wrap">
+              <div class="vfrac-box" style="border-color:#38a169; background:#ffffff; color:#276749; cursor:default;">${q.simpNum}</div>
+              <div class="vfrac-line" style="background-color:#276749;"></div>
+              <div class="vfrac-box" style="border-color:#38a169; background:#ffffff; color:#276749; cursor:default;">${q.simpDen}</div>
+            </div>
+          `;
+        }
+        if (dispDec) dispDec.innerHTML = `<span style="color:#276749;">${q.decStr}</span>`;
+        if (dispPct) dispPct.innerHTML = `<span style="color:#276749;">${q.pctStr}</span>`;
+        return;
+      }
+
+      if (q.type === 'compare2') {
+        const circle = document.getElementById('compare-circle');
+        if (circle) {
+          circle.innerText = q.ans;
+          circle.className = 'compare-circle correct-selected';
+        }
+        document.querySelectorAll('.symbol-btn').forEach(b => {
+          if (b.innerText.trim() === q.ans) {
+            b.classList.remove('wrong-selected', 'selected');
+            b.classList.add('correct-selected');
+          }
+        });
+      } else if (q.type === 'order3') {
+        const slots = document.querySelectorAll('.sort-slot');
+        slots.forEach((slot, idx) => {
+          if (q.sortedItems[idx]) {
+            slot.innerHTML = formatNumberObj(q.sortedItems[idx]);
+            slot.className = 'sort-slot filled correct-selected';
+          }
+        });
+        document.querySelectorAll('.sort-source-btn').forEach(b => b.classList.add('used'));
+      } else {
+        document.querySelectorAll('.mc-btn').forEach(b => {
+          if (b.dataset.val === q.ans) {
+            b.classList.remove('wrong-selected', 'selected');
+            b.classList.add('correct-selected');
+          }
+        });
+      }
+    }
+
+    function disableInputs() {
+      document.querySelectorAll('#interaction-area button').forEach(b => {
+        b.disabled = true;
+      });
+      document.querySelector('.reset-sort-btn')?.remove();
+    }
+
+    function checkAnswer() {
+      const q = questions[currentQIndex];
+      const t = i18n[currentLang];
+      const fb = document.getElementById('feedback-area');
+
+      let isCorrect = false;
+      let userStr = '';
+      let visResult = null;
+
+      if (q.type === 'visual') {
+        visResult = evaluateVisualAnswer(q);
+        isCorrect = visResult.isCorrect;
+        userStr = visResult.displayStr;
+      } else if (q.type === 'compare2' || q.type === 'pick1' || q.type === 'near1' || q.type === 'sameTarget' || q.type === 'oddOneOut') {
+        isCorrect = userSelection === q.ans;
+        userStr = userSelection;
+      } else if (q.type === 'order3') {
+        userStr = userSelection.join(',');
+        isCorrect = userStr === q.ans;
+      }
+
+      if (records.length <= currentQIndex) {
+        records.push({
+          qIndex: currentQIndex + 1,
+          qObj: q,
+          ansTarget: q.ans,
+          isCorrect1st: isCorrect,
+          userFirstWrong: isCorrect ? null : (q.type === 'order3' ? [...userSelection] : userStr)
+        });
+      }
+
+      fb.classList.remove('hidden', 'feedback-success', 'feedback-warning', 'feedback-danger');
+
+      if (isCorrect) {
+        disableInputs();
+        showCorrectAnswerUI(q);
+        document.getElementById('btn-submit').classList.add('hidden');
+        document.getElementById('btn-next').classList.remove('hidden');
+        fb.className = 'feedback-box feedback-success';
+        fb.innerHTML = `
+          <div style="font-size: 1.15rem; font-weight: bold; margin-bottom: 8px;">${t.praise[Math.floor(Math.random() * t.praise.length)]}</div>
+          <div class="notebook-card"><div class="notebook-title">${t.stepTitle}</div><div class="solution-steps">${getStepHTML(q, currentLang)}</div></div>
+        `;
+      } else {
+        wrongAttempts++;
+
+        const quizCard = document.querySelector('.quiz-card');
+        if (quizCard) {
+          quizCard.classList.remove('shake');
+          void quizCard.offsetWidth;
+          quizCard.classList.add('shake');
+          setTimeout(() => { quizCard.classList.remove('shake'); }, 450);
+        }
+
+        // 高階圖像化題目在錯誤提示及錯誤題解時，於題目圖片顯示輔助分割線
+        if (q.type === 'visual' && q.level === 'hard') {
+          const svgHost = document.getElementById('visual-svg-host');
+          if (svgHost) {
+            svgHost.innerHTML = renderVisualSVG(q, true);
+          }
+        }
+
+        highlightWrongSelection(q, visResult);
+
+        if (wrongAttempts < 2) {
+          fb.className = 'feedback-box feedback-warning';
+
+          let wrongDisplayHtml = '';
+          if (q.type === 'visual') {
+            wrongDisplayHtml = `
+              <div style="margin: 10px 0 6px 0; padding: 8px 14px; background: #fff5f5; border: 1.5px solid #fed7d7; border-radius: 8px; color: #9b2c2c; font-size: 0.95rem;">
+                <strong>${t.prevAnswerWrong}</strong> ${userStr}
+              </div>
+            `;
+          } else if (q.type === 'order3') {
+            const arrow = q.isAsc ? ' < ' : ' > ';
+            const formattedUserAns = userSelection.map(s => {
+              const matchedItem = q.items.find(it => numObjToStr(it) === s);
+              return matchedItem ? formatNumberObj(matchedItem) : s;
+            }).join(` ${arrow} `);
+
+            wrongDisplayHtml = `
+              <div style="margin: 10px 0 6px 0; padding: 8px 14px; background: #fff5f5; border: 1.5px solid #fed7d7; border-radius: 8px; color: #9b2c2c; font-size: 0.95rem;">
+                <strong>${t.prevAnswerWrong}</strong> ${formattedUserAns}
+              </div>
+            `;
+          }
+
+          clearWrongInputsForRetry(q, visResult);
+
+          fb.innerHTML = `
+            <strong>${t.encourage[Math.floor(Math.random() * t.encourage.length)]} (${t.attempt} ${wrongAttempts}/2)</strong>
+            ${wrongDisplayHtml}
+            <div style="margin-top:8px; font-size:0.95rem;">${getHintHTML(q, currentLang, visResult)}</div>
+          `;
+        } else {
+          disableInputs();
+          showCorrectAnswerUI(q);
+          document.getElementById('btn-submit').classList.add('hidden');
+          document.getElementById('btn-next').classList.remove('hidden');
+          fb.className = 'feedback-box feedback-danger';
+          fb.innerHTML = `
+            <div style="font-size: 1.1rem; font-weight: bold; margin-bottom: 8px; color: #9b2c2c;">${t.maxAttemptsMsg}</div>
+            <div class="notebook-card"><div class="notebook-title">${t.stepTitle}</div><div class="solution-steps">${getStepHTML(q, currentLang)}</div></div>
+          `;
+        }
+      }
+    }
+
+    function getHintHTML(q, lang, visResult = null) {
+      const isZh = lang === 'zh';
+      if (q.type === 'visual') {
+        if (visResult) {
+          const notes = [];
+          if (!visResult.fracOk) {
+            if (visResult.isUnreduced) {
+              notes.push(isZh ? '分數數值正確，但必須約簡為「最簡分數」！' : 'Your fraction value is right, but it must be reduced to its simplest form!');
+            } else {
+              notes.push(isZh ? '請檢查直式「分子」與「分母」是否已約簡為最簡分數。' : 'Check the numerator and denominator and reduce to simplest form.');
+            }
+          }
+          if (!visResult.decOk) {
+            if (visResult.decMissingLeadingZero) {
+              notes.push(isZh ? '小數點前必須補上 0（例如 0.75）。' : 'Include the leading 0 before the decimal point (e.g., 0.75).');
+            } else if (visResult.decHasExtraZero) {
+              notes.push(isZh ? '小數不可寫多餘的 0（例如應寫 0.5 而非 0.50）。' : 'Do not include extra zeros in the decimal (e.g., write 0.5 instead of 0.50).');
+            } else {
+              notes.push(isZh ? '小數可由「分子 ÷ 分母」求得，記得補上小數點前的 0 且不留多餘的 0。' : 'Find the decimal by dividing numerator by denominator, with a leading 0 and no extra zeros.');
+            }
+          }
+          if (!visResult.pctOk) {
+            if (visResult.pctMissingSymbol) {
+              notes.push(isZh ? '百分數必須寫上「%」符號！' : 'You must include the "%" sign for the percentage!');
+            } else {
+              notes.push(isZh ? '百分數等於「小數 × 100%」，記得寫上 % 符號。' : 'Percentage equals decimal × 100%, and remember to write %.');
+            }
+          }
+          if (notes.length > 0) {
+            return (isZh ? '提示：' : 'Hint: ') + notes.join(' ');
+          }
+        }
+        return isZh
+          ? '提示：先數出著色部分佔整個圖形等分後的幾分之幾並約至最簡分數，小數補上小數點前的 0（不加多餘 0），百分數記得寫 %。'
+          : 'Hint: Count the shaded parts out of the equal whole and simplify the fraction, write the decimal with a leading 0 and no extra zeros, and include % for the percentage.';
+      }
+      if (q.type === 'order3') {
+        return isZh ? `提示：先將分數、小數和百分數全部化為小數，再比較大小排列。` : `Hint: Convert the fraction, decimal, and percentage all into decimals first, then arrange them in order.`;
+      }
+      if (q.type === 'pick1') {
+        return isZh ? `提示：將所有選項（分數、小數、百分數）都化為小數，便容易看出最大或最小的數。` : `Hint: Convert all options (fractions, decimals, percentages) to decimals to easily compare their values.`;
+      }
+      if (q.type === 'sameTarget') {
+        return isZh ? `提示：將題目指定數值與 4 個選項全部化為小數，找出數值完全相同的一項。` : `Hint: Convert the target number and all 4 options to decimals to find the matching value.`;
+      }
+      if (q.type === 'oddOneOut') {
+        return isZh ? `提示：將 4 個選項全部化為小數，其中三個數值會完全相同，找出不同的一個。` : `Hint: Convert all 4 options to decimals; three of them have the exact same value—find the one that differs.`;
+      }
+      return '';
+    }
+
+    function formatConversionLine(item) {
+      if (item.type === 'frac') {
+        return `${numObjToStr(item)} = ${toFixed2(item.val)}`;
+      }
+      if (item.type === 'pct') {
+        return `${item.str} = ${item.pctVal} ÷ 100 = ${toFixed2(item.val)}`;
+      }
+      return `${item.str}`;
+    }
+
+    function getStepHTML(q, lang) {
+      const isZh = lang === 'zh';
+      let html = '<ol style="padding-left: 20px;">';
+
+      if (q.type === 'visual') {
+        const g = gcd(q.rawNum, q.rawDen);
+        if (q.level === 'hard') {
+          html += `<li>${isZh ? q.noteZh : q.noteEn}</li>`;
+        } else {
+          html += isZh
+            ? `<li>圖形等分為 <strong>${q.rawDen}</strong> 份，著色部分佔 <strong>${q.rawNum}</strong> 份，即 ${q.rawNum}/${q.rawDen}。</li>`
+            : `<li>The shape is divided into <strong>${q.rawDen}</strong> equal parts with <strong>${q.rawNum}</strong> shaded, which is ${q.rawNum}/${q.rawDen}.</li>`;
+        }
+        if (g > 1) {
+          html += isZh
+            ? `<li>約簡為最簡分數：分子與分母同除以 ${g}，得 <strong>${q.fracStr}</strong>。</li>`
+            : `<li>Simplify the fraction: divide numerator and denominator by ${g} to get <strong>${q.fracStr}</strong>.</li>`;
+        } else {
+          html += isZh
+            ? `<li><strong>${q.fracStr}</strong> 已經是最簡分數。</li>`
+            : `<li><strong>${q.fracStr}</strong> is already in its simplest form.</li>`;
+        }
+        html += isZh
+          ? `<li>化為小數：${q.simpNum} ÷ ${q.simpDen} = <strong>${q.decStr}</strong>。</li>`
+          : `<li>Convert to decimal: ${q.simpNum} ÷ ${q.simpDen} = <strong>${q.decStr}</strong>.</li>`;
+        html += isZh
+          ? `<li>化為百分數：${q.decStr} × 100% = <strong>${q.pctStr}</strong>。</li>`
+          : `<li>Convert to percentage: ${q.decStr} × 100% = <strong>${q.pctStr}</strong>.</li>`;
+        html += '</ol>';
+        return html;
+      }
+
+      if (q.type === 'compare2') {
+        const v1 = q.items[0], v2 = q.items[1];
+        if (v1.type === 'frac') html += `<li>${numObjToStr(v1)} = ${v1.n} ÷ ${v1.d} = ${toFixed2(v1.val)}</li>`;
+        if (v2.type === 'frac') html += `<li>${numObjToStr(v2)} = ${v2.n} ÷ ${v2.d} = ${toFixed2(v2.val)}</li>`;
+        const compLabel = isZh ? '比較：' : 'Compare: ';
+        html += `<li>${compLabel}${toFixed2(v1.val)} <strong>${q.ans}</strong> ${toFixed2(v2.val)}</li>`;
+      } else if (q.type === 'order3') {
+        const step1Label = isZh ? '將分數、小數與百分數化為小數作比較：' : 'Convert fraction, decimal, and percentage to decimals:';
+        html += `<li>${step1Label}<ul>`;
+        q.items.forEach(i => {
+          html += `<li>${formatConversionLine(i)}</li>`;
+        });
+        html += `</ul></li>`;
+        const sortedVals = q.sortedItems.map(i => toFixed2(i.val)).join(q.isAsc ? ' < ' : ' > ');
+        const step2Label = isZh ? '依大小排列：' : 'Order by value: ';
+        html += `<li>${step2Label}${sortedVals}</li>`;
+        const finalAnsHTML = q.sortedItems.map(i => formatNumberObj(i)).join(q.isAsc ? ' < ' : ' > ');
+        const step3Label = isZh ? '最終答案：' : 'Final Answer: ';
+        html += `<li>${step3Label}<strong>${finalAnsHTML}</strong></li>`;
+      } else if (q.type === 'pick1') {
+        const step1Label = isZh ? '將各選項化為小數：' : 'Convert all options to decimals:';
+        html += `<li>${step1Label}<ul>`;
+        q.items.forEach(i => {
+          html += `<li>${formatConversionLine(i)}</li>`;
+        });
+        html += `</ul></li>`;
+        const desc = q.isMin ? (isZh ? '最小' : 'smallest') : (isZh ? '最大' : 'greatest');
+        if (isZh) {
+          html += `<li>其中${desc}的數值為 ${toFixed2(q.ansObj.val)}，即 <strong>${formatNumberObj(q.ansObj)}</strong>。</li>`;
+        } else {
+          html += `<li>The ${desc} value is ${toFixed2(q.ansObj.val)}, which is <strong>${formatNumberObj(q.ansObj)}</strong>.</li>`;
+        }
+      } else if (q.type === 'sameTarget') {
+        const targetLabel = isZh ? '題目數值：' : 'Target value: ';
+        html += `<li>${targetLabel}${formatConversionLine(q.targetObj)}</li>`;
+        const step2Label = isZh ? '將各選項化為小數：' : 'Convert options to decimals:';
+        html += `<li>${step2Label}<ul>`;
+        q.items.forEach(i => {
+          html += `<li>${formatConversionLine(i)}</li>`;
+        });
+        html += `</ul></li>`;
+        if (isZh) {
+          html += `<li>與 ${formatNumberObj(q.targetObj)}（${toFixed2(q.targetObj.val)}）數值相同的選項是 <strong>${formatNumberObj(q.ansObj)}</strong>。</li>`;
+        } else {
+          html += `<li>The option equal to ${formatNumberObj(q.targetObj)} (${toFixed2(q.targetObj.val)}) is <strong>${formatNumberObj(q.ansObj)}</strong>.</li>`;
+        }
+      } else if (q.type === 'oddOneOut') {
+        const step1Label = isZh ? '將 4 個選項全部化為小數：' : 'Convert all 4 options to decimals:';
+        html += `<li>${step1Label}<ul>`;
+        q.items.forEach(i => {
+          html += `<li>${formatConversionLine(i)}</li>`;
+        });
+        html += `</ul></li>`;
+        const commonItem = q.items.find(i => i !== q.ansObj);
+        if (isZh) {
+          html += `<li>其中三個數值皆等於 ${toFixed2(commonItem.val)}，只有 <strong>${formatNumberObj(q.ansObj)}</strong>（${toFixed2(q.ansObj.val)}）與其他三個不同。</li>`;
+        } else {
+          html += `<li>Three options equal ${toFixed2(commonItem.val)}, while <strong>${formatNumberObj(q.ansObj)}</strong> (${toFixed2(q.ansObj.val)}) has a different value.</li>`;
+        }
+      }
+
+      html += '</ol>';
+      return html;
+    }
+
+    function nextQuestion() {
+      currentQIndex++;
+      if (currentQIndex < questions.length) loadQuestion();
+      else showReport();
+    }
+
+    // 報告生成
+    function formatTime(d) {
+      const pad = n => n.toString().padStart(2, '0');
+      return `${pad(d.getDate())}/${pad(d.getMonth() + 1)} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function formatDur(start, end) {
+      let s = Math.floor((end - start) / 1000);
+      const m = Math.floor(s / 60);
+      s = s % 60;
+      return m > 0 ? (currentLang === 'zh' ? `${m}分${s}秒` : `${m}m ${s}s`) : (currentLang === 'zh' ? `${s}秒` : `${s}s`);
+    }
+
+    function formatQTargetForReport(q) {
+      if (q.type === 'visual') return q.ans;
+      if (q.type === 'compare2') return `${numObjToStr(q.items[0])} [ ${q.ans} ] ${numObjToStr(q.items[1])}`;
+      if (q.type === 'order3') {
+        const arrow = q.isAsc ? '<' : '>';
+        return q.ans.replace(/,/g, ` ${arrow} `);
+      }
+      if (q.type === 'sameTarget') {
+        return `${numObjToStr(q.targetObj)} = ${q.ans}`;
+      }
+      return q.ans;
+    }
+
+    function formatUserAnsForReport(q, userAns) {
+      if (userAns === null) return '-';
+      if (q.type === 'order3' && Array.isArray(userAns)) {
+        const arrow = q.isAsc ? '<' : '>';
+        return userAns.join(` ${arrow} `);
+      }
+      return userAns;
+    }
+
+    function showReport() {
+      const end = new Date();
+      const t = i18n[currentLang];
+      document.getElementById('page-quiz').classList.add('hidden');
+      document.getElementById('page-report').classList.remove('hidden');
+      document.getElementById('lang-toggle-btn').classList.remove('hidden');
+
+      document.getElementById('report-main-title').innerText = t.reportTitle;
+      document.getElementById('lbl-unit-name-rep').innerText = t.unitRepLabel;
+      document.getElementById('val-unit-name-rep').innerText = currentUnit === 'visual' ? t.unit1Title : t.unit2Title;
+      document.getElementById('lbl-start-time').innerText = t.startTime;
+      document.getElementById('lbl-end-time').innerText = t.endTime;
+      document.getElementById('lbl-duration').innerText = t.duration;
+      document.getElementById('lbl-total-correct').innerText = t.totCorrect;
+      document.getElementById('lbl-accuracy').innerText = t.accuracy;
+      document.getElementById('lbl-correct-title').innerText = t.correctTitle;
+      document.getElementById('lbl-wrong-title').innerText = t.wrongTitle;
+      document.getElementById('lbl-btn-download').innerText = t.btnDL;
+      document.getElementById('lbl-btn-retry').innerText = t.btnRetry;
+      document.getElementById('lbl-btn-home').innerText = t.btnHome;
+
+      document.getElementById('val-start-time').innerText = formatTime(startTimeObj);
+      document.getElementById('val-end-time').innerText = formatTime(end);
+      document.getElementById('val-duration').innerText = formatDur(startTimeObj, end);
+
+      const corrects = records.filter(r => r.isCorrect1st);
+      const wrongs = records.filter(r => !r.isCorrect1st);
+      const acc = Math.round((corrects.length / 10) * 100);
+
+      document.getElementById('val-correct-count').innerText = `${corrects.length} / 10`;
+      document.getElementById('val-accuracy').innerText = `${acc}%`;
+
+      const cList = document.getElementById('correct-list-container');
+      const wList = document.getElementById('wrong-list-container');
+      cList.innerHTML = '';
+      wList.innerHTML = '';
+
+      if (corrects.length === 0) cList.innerHTML = '<div style="color:#718096;">-</div>';
+      corrects.forEach(r => {
+        cList.innerHTML += `
+          <div class="item-card item-card-correct">
+            <div class="item-q-title">Q${r.qIndex} [${t.diff[r.qObj.level]}]</div>
+            <div>${formatQTargetForReport(r.qObj)}</div>
+          </div>`;
+      });
+
+      if (wrongs.length === 0) wList.innerHTML = '<div style="color:#38a169;">Perfect!</div>';
+      wrongs.forEach(r => {
+        wList.innerHTML += `
+          <div class="item-card item-card-wrong">
+            <div class="item-q-title">Q${r.qIndex} [${t.diff[r.qObj.level]}]</div>
+            <div style="font-size:0.9rem; color:#4a5568;">${t.yourAns} <span style="text-decoration:line-through;">${formatUserAnsForReport(r.qObj, r.userFirstWrong)}</span></div>
+            <div style="font-size:0.95rem;">${t.correctAns} <strong>${formatQTargetForReport(r.qObj)}</strong></div>
+          </div>`;
+      });
+    }
+
+    function downloadReportImage() {
+      const el = document.getElementById('report-card-to-capture');
+      html2canvas(el, { scale: 2, backgroundColor: '#ffffff' }).then(canvas => {
+        const link = document.createElement('a');
+        link.download = `Math_Report_${new Date().getTime()}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+    }
+
+    function goHome() {
+      const quizCard = document.querySelector('.quiz-card');
+      if (quizCard) quizCard.classList.remove('shake');
+
+      document.getElementById('page-quiz').classList.add('hidden');
+      document.getElementById('page-report').classList.add('hidden');
+      document.getElementById('page-home').classList.remove('hidden');
+      document.getElementById('lang-toggle-btn').classList.remove('hidden');
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'zh' ? 'en' : 'zh';
+      const t = i18n[currentLang];
+
+      document.getElementById('header-title').innerText = t.title;
+      document.getElementById('lang-toggle-btn').innerText = t.langBtn;
+      document.getElementById('home-subtitle').innerText = t.homeSub;
+      document.getElementById('unit1-card-title').innerText = t.unit1Title;
+      document.getElementById('desc-opt1').innerText = t.unit1Desc;
+      document.getElementById('unit2-card-title').innerText = t.unit2Title;
+      document.getElementById('desc-opt2').innerText = t.unit2Desc;
+
+      if (document.getElementById('lbl-back-btn')) document.getElementById('lbl-back-btn').innerText = t.back;
+
+      if (!document.getElementById('page-quiz').classList.contains('hidden')) {
+        loadQuestion();
+      } else if (!document.getElementById('page-report').classList.contains('hidden')) {
+        showReport();
+      }
+    }
+  </script>
+  <script src="https://mathteacher1618.github.io/my_fixes/ipad_fix.js"></script>
+</body>
+</html>
